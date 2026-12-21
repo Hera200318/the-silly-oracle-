@@ -1,7 +1,7 @@
 {
-  "name": "The Silly Oracle",
-  "short_name": "Silly Oracle",
-  "description": "10,000 funny, sarcastic, relatable Tarot Cards & Crystal Ball readings with custom cards studio.",
+  "name": "Mammadto - Fortune Teller",
+  "short_name": "Mammadto",
+  "description": "Silly, sarcastic, blunt Tarot Cards & Crystal Ball fortune teller with custom cards studio.",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "portrait",
