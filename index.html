@@ -2167,8 +2167,6 @@
     transition: height 0.24s ease, padding 0.24s ease, box-shadow 0.24s ease, background-color 0.24s ease;
   }
   .app-header.is-scrolled {
-    height: 44px !important;
-    flex: 0 0 44px !important;
     box-shadow: 0 8px 22px rgba(0,0,0,0.48) !important;
     backdrop-filter: blur(12px);
   }
@@ -2639,6 +2637,57 @@
     border-radius: 999px !important;
   }
 
+
+  /* ── V35: FAVORITES TAROT vs CRYSTAL TOGGLE ── */
+  .v35-fav-tabs {
+    display: flex; gap: 8px; margin: 0 0 10px;
+  }
+  .v35-ftab {
+    flex: 1 1 0; padding: 8px 10px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.14);
+    background: rgba(255,255,255,0.04); color: var(--muted);
+    font-size: 11.5px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+  }
+  .v35-ftab.is-active {
+    border-color: var(--gold);
+    background: rgba(var(--gold-rgb), 0.22);
+    color: var(--gold2);
+  }
+  .v35-ftab span {
+    padding: 1px 6px; border-radius: 999px; font-size: 10px;
+    background: rgba(255,255,255,0.1);
+  }
+  #gpFavBtn.is-faved {
+    border-color: #fb7185; color: #fda4af; background: rgba(244,63,94,0.2);
+  }
+
+
+  /* ── V36: MATCHING CUSTOM PHOTO RATIO ON PREVIEW & REVEALED CARD ── */
+  .cp-photo-img,
+  .card-photo-slot {
+    width: 100% !important;
+    max-height: none !important;
+    height: auto !important;
+    object-fit: cover !important;
+    display: block;
+    margin: 2px auto 8px !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(var(--gold-rgb), 0.42) !important;
+  }
+  .cp-photo-img.is-ratio-auto,
+  .card-photo-slot.is-ratio-auto {
+    object-fit: contain !important;
+    max-height: 120px !important;
+    background: rgba(0,0,0,0.18);
+  }
+  .card-photo-slot.is-ratio-auto {
+    max-height: 185px !important;
+  }
+  .cp-photo-img.is-ratio-3-4 { max-height: 112px !important; width: auto !important; }
+  .card-photo-slot.is-ratio-3-4 { max-height: 180px !important; width: auto !important; }
+
 </style>
   <meta name="theme-color" content="#120820" />
   <link rel="icon" type="image/png" href="logo.png" />
@@ -2708,7 +2757,10 @@
             <p class="gp-text" id="gpText"></p>
             <p class="gp-sub" id="gpSub"></p>
             <p class="gp-lang-note" id="gpLangNote"></p>
-            <button class="mini-act" id="gpExitBtn" style="margin-top:6px;">✕ Exit</button>
+            <div style="display:flex;gap:8px;justify-content:center;margin-top:8px;">
+              <button class="mini-act" id="gpFavBtn">♥ <span id="gpFavLabel">Save</span></button>
+              <button class="mini-act" id="gpExitBtn">✕ Exit</button>
+            </div>
           </div>
         </div>
         <div class="globe-pedestal"></div>
@@ -2743,6 +2795,10 @@
           <h2 class="section-title" id="favTitle">Saved Favorites</h2>
           <span class="deck-counter" id="favCountBadge">0 SAVED</span>
         </div>
+        <div class="v35-fav-tabs" id="favTabBar">
+          <button type="button" class="v35-ftab is-active" data-favtab="cards">Tarot Cards <span id="favCardsCnt">0</span></button>
+          <button type="button" class="v35-ftab" data-favtab="crystal">Crystal Ball <span id="favCrystalCnt">0</span></button>
+        </div>
         <input class="search-input" id="favSearch" type="text" placeholder="Search saved prophecies..." />
         <div id="favList"></div>
       </section>
@@ -2751,7 +2807,7 @@
       <section class="tab-pane cards-pane" id="pane-cards">
         <div class="cards-top">
           <h1 class="whisper" id="cardsWhisper">Think of a question. Pick a card.</h1>
-          <div class="deck-counter" id="cardsCountBadge">8,000 LEFT · YES / NO / MAYBE</div>
+          <div class="deck-counter" id="cardsCountBadge">10,000 LEFT · YES / NO / MAYBE</div>
         </div>
 
         <div class="cards-stage" id="cardsStage">
@@ -3037,7 +3093,8 @@
           </button>
           <div class="acc-body">
             <div class="pill-grid">
-              <button class="opt-pill" id="reshuffleAllBtn">Reshuffle 8,000 cards</button>
+              <button class="opt-pill" id="reshuffleAllBtn">Reshuffle 10,000 cards</button>
+              <button class="opt-pill" id="reshuffleCrystalBtn">Reshuffle 10,000 crystal answers</button>
               <button class="opt-pill" id="resetAppBtn">Reset appearance and preferences</button>
             </div>
           </div>
@@ -3122,6 +3179,14 @@
           <button class="mini-act" type="button" id="cpRemovePhotoBtn" style="display:none;height:34px;padding:0 12px;">✕ Remove Photo</button>
           <input type="file" id="customPhotoInput" accept="image/*" style="display:none;" />
           <span style="font-size:10.5px;color:var(--muted);" id="cpPhotoStatus">No photo added</span>
+        </div>
+        <div class="cp-section-lbl" style="margin-top:4px;font-size:9.5px;opacity:0.85;">Photo Ratio</div>
+        <div class="cp-pill-row" id="customPhotoRatioGrid">
+          <button class="cp-pill is-active" type="button" data-cpr="auto">Auto</button>
+          <button class="cp-pill" type="button" data-cpr="1/1">1:1</button>
+          <button class="cp-pill" type="button" data-cpr="4/3">4:3</button>
+          <button class="cp-pill" type="button" data-cpr="16/9">16:9</button>
+          <button class="cp-pill" type="button" data-cpr="3/4">3:4</button>
         </div>
 
         <div class="cp-section-lbl" style="margin-top:4px;">Verdict</div>
@@ -4243,6 +4308,83 @@
     }
   };
 
+
+  /* ── V36: INDEPENDENT GENERAL FUNNY POOLS PER LANGUAGE (ZERO TRANSLATION RECYCLING) ── */
+  (function buildIndependentDecks() {
+    // Each language gets its OWN distinct openers/cores/closers so switching languages
+    // never recycles the exact same sentence translated word-for-word.
+    const P = {
+      en: {
+        o: ["Plain and simple:", "Trust your gut:", "No sugarcoating:", "Honestly?", "Quick answer:", "Real talk:", "Skip the drama:", "Look at the vibe:", "Short version:", "Stop stalling:"],
+        y: ["yes, go for it.", "green light, move.", "do it and enjoy.", "it's a solid yes.", "go ahead, no doubt.", "say yes right now.", "worth a shot, go.", "you've got this, yes."],
+        n: ["hard pass.", "nope, walk away.", "save your energy.", "not today, not ever.", "drop it immediately.", "bad move, skip it.", "abort mission.", "don't even try it."],
+        m: ["maybe—sleep on it.", "ask again tomorrow.", "half yes, half chaos.", "timing isn't ready.", "flip a coin, honestly.", "wait for a clearer sign.", "could go either way.", "chill first, then pick."],
+        c: ["No refunds.", "Don't overthink it.", "Drink some water.", "You heard it here.", "Future you knows.", "Classic main character move.", "Breathe and roll with it.", "Not my problem after this.", "Vibes don't lie.", "Move on with pride."]
+      },
+      tl: {
+        o: ["Diretsahan na:", "Makinig ka:", "Sa totoo lang:", "Walang eme:", "Pramis:", "Mabilisang sagot:", "Wag na magpaligoy:", "Hinga muna:", "Seryoso:", "Totoo lang:"],
+        y: ["oo, ituloy mo na.", "go na yan, wag matakot.", "pwedeng-pwede, go!", "tama yan, gawin mo na.", "sige na, deserve mo yan.", "siguradong oo.", "ituloy mo, okay yan.", "g na g, wag na pumreno."],
+        n: ["hindi, tigil na.", "wag na, masasaktan ka lang.", "pass muna dyan.", "bad idea yan, seryoso.", "itigil mo na yan ngayon.", "wag mong ipilit.", "sayang effort dyan.", "iwasan mo na lang."],
+        m: ["siguro, tingnan natin.", "pahinga ka muna bago mag-decide.", "medyo oo, medyo ekis.", "hindi pa sigurado ngayon.", "hintayin mo muna tamang oras.", "pwede naman, pero mag-ingat.", "bukas mo na ulit tanungin.", "kalma lang muna."],
+        c: ["Kain ka muna.", "Bawal ma-stress.", "Ikaw bahala sa consequence.", "Ngiti lang kahit magulo.", "Wag mag-drama nang maaga.", "Solid yang kutob mo.", "Bukas ibang kwento na.", "Tulog muna para fresh.", "Final na yan.", "Tapos ang usapan."]
+      },
+      ilo: {
+        o: ["Diretso daytoy:", "Agpudnoak:", "Dumngegka:", "Simple laeng:", "Awan angaw:", "Pudno a sao:", "Umaykan:", "Kitaem daytoy:", "Kastoy laeng:", "Mabiit laeng:"],
+        y: ["wen, ituloymon.", "nasayaat dayta, go!", "aramidemon, awan duadua.", "sigurado a wen.", "kayam dayta, laban!", "umiso dayta a plano.", "mapankan, adda suertem.", "wen a talaga."],
+        n: ["saan, isardengmon.", "bay-amon dayta.", "dakes dayta nga idea.", "saan a maikari.", "sayang laeng ti orasmo.", "liklikam daytan.", "awan serserbina dayta.", "saan a pulos."],
+        m: ["siguro, kitaen tayo.", "urayem pay ti umiso nga oras.", "medyo wen, medyo saan.", "aginana ka pay bassit.", "saan pay a nalawag.", "agpanunotka pay a naimbag.", "no bigat manen.", "kalmado laeng."],
+        c: ["Manganka pay.", "Inom danum a umuna.", "Awanen ti rason.", "Agbirokka ti kappia.", "Naimbag a gasat.", "Sika ti makammo.", "Is-isem laeng.", "Maturogkan no nabannog.", "Pudno unay.", "Nalpasen."]
+      },
+      tgl: {
+        o: ["Real talk bes:", "No cap lang:", "Vibe check:", "Honestly ha:", "Plot twist:", "Lowkey lang:", "Direct to the point:", "Wait lang ha:", "Spoiler alert:", "Energy check:"],
+        y: ["yes na yes, go mo na!", "slay yan, push mo!", "valid yan, g na!", "go bestie, claim it!", "100% green flag yan.", "deserve mo yan, go!", "full send na yan.", "yes periodt."],
+        n: ["hard pass, bestie.", "ekis na ekis yan.", "wag na, red flag vibes.", "save your peace, skip!", "no thanks, next!", "not worth the stress.", "logout na sa idea na yan.", "pass na lang talaga."],
+        m: ["maybe—check vibes muna.", "pending pa, wait ka lang.", "50/50 pa ang universe.", "sleep on it muna bes.", "let it marinate first.", "not sure yet, chill ka lang.", "pwede pero risky.", "loading pa yung sagot."],
+        c: ["Hydrate muna.", "No refunds ha.", "Protect your energy.", "Delulu optional.", "Trust the timing.", "Check GCash bago gumastos.", "Read that twice.", "Chill vibes only.", "Gora lang nang gora.", "Sana all clear."]
+      },
+      ilg: {
+        o: ["Real talk, pre:", "Straight up laeng:", "Vibe check ita:", "Honestly man:", "Quick check:", "Lowkey laeng:", "Simple vibes:", "Plot twist:", "Direct laeng:", "Mood check:"],
+        y: ["wen, full send mon!", "green flag dayta, go!", "valid dayta, push!", "claim mon, deserve-mo!", "solid yes dayta.", "go lattan, pre!", "nice move, aramidemon!", "100% yes."],
+        n: ["pass dita, pre.", "red flag, bay-amon.", "nah, waste of energy.", "skip mon dayta.", "no thanks, next!", "dika ag-stress dita.", "abort mon, pre.", "hard pass ita."],
+        m: ["maybe—urayem pay.", "50/50 pay ti vibes.", "chill ka pay muna.", "loading pay ti answer.", "wait mo ti signal.", "could be good, could be chaos.", "inana pay bassit.", "try manen later."],
+        c: ["Drink water pay.", "No refunds, pre.", "Protect peace-mo.", "Good vibes laeng.", "Trust the process.", "Check wallet pay.", "Smile lattan.", "Relax ka lang.", "Final daytan.", "Okay, bye."]
+      },
+      ilt: {
+        o: ["Diretso lang bes:", "Agpayso man:", "Real talk ita:", "Kastoy yan:", "Pramis, pre:", "Mabiit lang:", "Seryoso ha:", "Hinga pay:", "Simple lang:", "Totoo lang:"],
+        y: ["wen na, gawin mo na!", "ituloy mon, okay yan!", "go ka na, deserve mo!", "solid yan, wen!", "sige na, push mon!", "tama yan, aramidem!", "oo, kaya mo yan!", "g na talaga."],
+        n: ["saan na, tigil mo.", "bay-amon, wag na.", "ekis yan, pre.", "sayang effort dita.", "iwasan mo na yan.", "pass muna, saan.", "wag ipilit pag ayaw.", "stop na lang."],
+        m: ["siguro, hintay ka pay.", "medyo wen, medyo hindi.", "bukas na ulit, pre.", "ag-chill ka muna.", "loading pa, urayem.", "pwede naman pero dahan-dahan.", "tingnan natin mamaya.", "kalma lang."],
+        c: ["Kain muna bago isip.", "Drink tubig pay.", "Ngiti lang, okay lang.", "Ikaw na bahala.", "Walang stress today.", "Tulog muna para fresh.", "Solid yan.", "Bukas iba na.", "Final na yan.", "Salamat, next."]
+      }
+    };
+    const langs = ["en", "tl", "ilo", "tgl", "ilg", "ilt"];
+    const catKeys = ["y", "n", "m"];
+
+    // Refill existing CARD_DECK objects in-place with independent non-recycled lines
+    CARD_DECK.forEach((card, i) => {
+      const ck = catKeys[card.cat % 3];
+      card.tx = langs.map((lk, li) => {
+        const pool = P[lk];
+        const oi = (i * 7 + li * 3) % pool.o.length;
+        const bi = (i * 11 + li * 5) % pool[ck].length;
+        const ci = (i * 13 + li * 2) % pool.c.length;
+        return `${pool.o[oi]} ${pool[ck][bi]} ${pool.c[ci]}`;
+      });
+    });
+
+    // Give Crystal Ball entries independent per-language phrasings while preserving real authors
+    ALL_CARDS.forEach((card, i) => {
+      const ck = catKeys[card.cat % 3];
+      card.q = langs.map((lk, li) => {
+        const pool = P[lk];
+        const oi = (i * 5 + li * 4) % pool.o.length;
+        const bi = (i * 9 + li * 7) % pool[ck].length;
+        const ci = (i * 17 + li * 3) % pool.c.length;
+        return `${pool.o[oi]} ${pool[ck][bi]} ${pool.c[ci]}`;
+      });
+    });
+  })();
+
   /* ── STATE ── */
   const DEFAULT_SETTINGS = {
     appLang: "en",
@@ -4291,7 +4433,10 @@
     prevTab: 2,
     settings: Object.assign({}, DEFAULT_SETTINGS),
     deckOrder: CARD_DECK.map((_, i) => i),
+    crystalOrder: ALL_CARDS.map((_, i) => i),
     crystalCursor: 0,
+    currentCrystalCard: null,
+    favTab: "cards",
     deckCursor: 0,
     currentCard: null,
     pickedSlot: 1,
@@ -4316,6 +4461,8 @@
       if (Array.isArray(saved.favorites)) state.favorites = saved.favorites;
       if (Array.isArray(saved.history)) state.history = saved.history.slice(0, 60);
       if (Array.isArray(saved.customCards)) state.customCards = saved.customCards.slice(0, 100);
+      if (typeof saved.deckCursor === 'number' && saved.deckCursor >= 0 && saved.deckCursor < state.deckOrder.length) state.deckCursor = saved.deckCursor;
+      if (typeof saved.crystalCursor === 'number' && saved.crystalCursor >= 0 && saved.crystalCursor < state.crystalOrder.length) state.crystalCursor = saved.crystalCursor;
     }
   } catch {}
 
@@ -4325,7 +4472,9 @@
         settings: state.settings,
         favorites: state.favorites.slice(0, 200),
         history: state.history.slice(0, 60),
-        customCards: state.customCards.slice(0, 100)
+        customCards: state.customCards.slice(0, 100),
+        deckCursor: state.deckCursor,
+        crystalCursor: state.crystalCursor
       }));
     } catch {}
   }
@@ -4596,6 +4745,13 @@
     return CARD_DECK[idx];
     updateDeckCounter();
     return CARD_DECK[state.deckOrder[state.deckCursor++ % state.deckOrder.length]];
+  }
+  function shuffleArray(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    return arr;
   }
   function updateDeckCounter() {
     const left = Math.max(0, state.deckOrder.length - state.deckCursor);
@@ -4868,12 +5024,31 @@
     }
   }
 
+  function applyPhotoRatio(imgEl, ratio) {
+    if (!imgEl) return;
+    const r = ratio || "auto";
+    imgEl.classList.remove("is-ratio-auto", "is-ratio-3-4");
+    if (r === "auto") {
+      imgEl.style.aspectRatio = "";
+      imgEl.classList.add("is-ratio-auto");
+    } else {
+      imgEl.style.aspectRatio = r.replace("/", " / ");
+      if (r === "3/4") imgEl.classList.add("is-ratio-3-4");
+    }
+  }
+
   /* ── CARDS FLOW WITH MAGICAL ANIMATIONS ── */
   function showCardText(card, chosenLang) {
     const _ps = $("cardPhotoSlot");
     if (_ps) {
-      if (card && card.customPhoto) { _ps.src = card.customPhoto; _ps.style.display = "block"; }
-      else { _ps.removeAttribute("src"); _ps.style.display = "none"; }
+      if (card && card.customPhoto) {
+        _ps.src = card.customPhoto;
+        _ps.style.display = "block";
+        applyPhotoRatio(_ps, card.customPhotoRatio || "auto");
+      } else {
+        _ps.removeAttribute("src");
+        _ps.style.display = "none";
+      }
     }
     const meta = CAT_META[card.cat];
     const badge = $("cardVerdict");
@@ -4882,10 +5057,11 @@
     $("cardRarity").textContent = RARITY_NAMES[card.rar];
 
     const settingLang = state.settings.cardLang;
-    const lang = chosenLang || (settingLang === "all" ? "all" : resolveLang(settingLang));
+    const isCustomCard = !!(card && String(card.id || "").startsWith("custom_"));
+    const lang = isCustomCard && card.customLang ? card.customLang : (chosenLang || (settingLang === "all" ? "all" : resolveLang(settingLang)));
     state.currentCardLang = lang;
     const chip = $("cardLangChip");
-    if (chip) chip.textContent = settingLang === "random" ? `🎲 ${LANG_SHORT[lang] || lang}` : (LANG_SHORT[lang] || lang);
+    if (chip) chip.textContent = isCustomCard ? (LANG_SHORT[lang] || lang).toUpperCase() : (settingLang === "random" ? `🎲 ${LANG_SHORT[lang] || lang}` : (LANG_SHORT[lang] || lang));
 
     if (lang === "all") {
       $("cardTextMain").textContent = formatAny(card, "en");
@@ -5276,7 +5452,17 @@
   }
   function renderFavorites() {
     const q = state.favQuery.trim().toLowerCase();
-    const list = state.favorites.map(cardById).filter(Boolean).filter(c => {
+    const allSaved = state.favorites.map(cardById).filter(Boolean);
+    const cardFavs = allSaved.filter(c => !c.isQuote);
+    const crystalFavs = allSaved.filter(c => !!c.isQuote);
+    if ($("favCardsCnt")) $("favCardsCnt").textContent = String(cardFavs.length);
+    if ($("favCrystalCnt")) $("favCrystalCnt").textContent = String(crystalFavs.length);
+    document.querySelectorAll("#favTabBar [data-favtab]").forEach(b => {
+      b.classList.toggle("is-active", b.getAttribute("data-favtab") === (state.favTab || "cards"));
+    });
+
+    const pool = (state.favTab === "crystal") ? crystalFavs : cardFavs;
+    const list = pool.filter(c => {
       if (!q) return true;
       const isC = !!c.isQuote;
       return formatAny(c, getDisplayLangForItem(isC)).toLowerCase().includes(q);
@@ -5284,15 +5470,19 @@
     $("favCountBadge").textContent = `${state.favorites.length} SAVED`;
     const el = $("favList");
     if (!list.length) {
-      el.innerHTML = `<div class="empty-state">No saved prophecies yet.<br/>Flip a card and tap <strong>Save</strong> to keep your funniest fates.</div>`;
+      const emptyLabel = state.favTab === "crystal"
+        ? "No saved Crystal Ball readings yet.<br/>Swirl the orb and tap <strong>Save</strong> to keep your favorites."
+        : "No saved Tarot cards yet.<br/>Flip a card and tap <strong>Save</strong> to keep your funniest fates.";
+      el.innerHTML = `<div class="empty-state">${emptyLabel}</div>`;
       return;
     }
     el.innerHTML = list.slice(0, 60).map(c => {
       const m = CAT_META[c.cat];
       const txt = formatAny(c, getDisplayLangForItem(!!c.isQuote));
+      const tagTxt = c.isQuote ? `<span style="font-size:9.5px;color:var(--muted);margin-left:6px;">${RARITY_NAMES[c.rar || 0] || ""}</span>` : "";
       return `<div class="item-card">
         <div class="item-top">
-          <span class="verdict-badge ${m.cls}">${m.label}</span>
+          <div><span class="verdict-badge ${m.cls}">${m.label}</span>${tagTxt}</div>
           <button class="mini-act" data-unfav="${c.id}">✕</button>
         </div>
         <p class="item-txt">${txt.replace(/</g,"&lt;")}</p>
@@ -5456,7 +5646,7 @@
   $("swConfetti").addEventListener("click", () => { state.settings.confetti = !state.settings.confetti; applySoundUI(); saveState(); sfxSetting(); });
   $("swParticles").addEventListener("click", () => { state.settings.particles = !state.settings.particles; applySoundUI(); saveState(); sfxSetting(); });
   $("reshuffleAllBtn").addEventListener("click", () => {
-    state.deckCursor = state.deckOrder.length; drawNextCard(); sfxShuffle(); toast("8,000 cards reshuffled!");
+    state.deckCursor = state.deckOrder.length; drawNextCard(); sfxShuffle(); toast("10,000 cards reshuffled!");
   });
   $("resetAppBtn").addEventListener("click", () => {
     state.settings = Object.assign({}, DEFAULT_SETTINGS);
@@ -5535,7 +5725,15 @@
     releaseBurst = 1;
     triggerScreenFlash();
     sfxRelease();
-    const card = ALL_CARDS[state.crystalCursor++ % ALL_CARDS.length];
+    if (state.crystalCursor >= state.crystalOrder.length) {
+      shuffleArray(state.crystalOrder);
+      state.crystalCursor = 0;
+      toast("All 10,000 Crystal Ball readings used — deck reset & reshuffled!");
+    }
+    const card = ALL_CARDS[state.crystalOrder[state.crystalCursor++]];
+    state.currentCrystalCard = card;
+    saveState();
+    if (window.__v35SyncGpFav) window.__v35SyncGpFav();
     const meta = CAT_META[card.cat];
     const gp = $("globeProphecy");
     gp.className = "globe-prophecy fx-" + state.settings.crystalFx;
@@ -6464,7 +6662,7 @@
 
 
   /* ── V22: SINGLE UNIFIED CUSTOM CARDS STUDIO CONTROLLER (ZERO DUPLICATE LISTENERS + PHOTO UPLOAD) ── */
-  let cpDraft = { cat: 0, rar: 0, lang: "tl", tag: "General", freq: 1, photo: "" };
+  let cpDraft = { cat: 0, rar: 0, lang: "tl", tag: "General", freq: 1, photo: "", photoRatio: "auto" };
   let cpEditingId = null;
   let cpFilter = "all";
   let cpSearch = "";
@@ -6476,6 +6674,7 @@
     if ($("customLangGrid"))    $("customLangGrid").querySelectorAll("[data-cl]").forEach(b => b.classList.toggle("is-active", b.getAttribute("data-cl") === cpDraft.lang));
     if ($("customTagGrid"))     $("customTagGrid").querySelectorAll("[data-ctag]").forEach(b => b.classList.toggle("is-active", b.getAttribute("data-ctag") === cpDraft.tag));
     if ($("customFreqGrid"))    $("customFreqGrid").querySelectorAll("[data-cfreq]").forEach(b => b.classList.toggle("is-active", parseInt(b.getAttribute("data-cfreq"), 10) === cpDraft.freq));
+    if ($("customPhotoRatioGrid")) $("customPhotoRatioGrid").querySelectorAll("[data-cpr]").forEach(b => b.classList.toggle("is-active", b.getAttribute("data-cpr") === (cpDraft.photoRatio || "auto")));
   }
 
   function updateCustomPreviewV22() {
@@ -6504,7 +6703,7 @@
     const rmBtn = $("cpRemovePhotoBtn");
     const pStat = $("cpPhotoStatus");
     if (pImg) {
-      if (cpDraft.photo) { pImg.src = cpDraft.photo; pImg.style.display = "block"; }
+      if (cpDraft.photo) { pImg.src = cpDraft.photo; pImg.style.display = "block"; applyPhotoRatio(pImg, cpDraft.photoRatio || "auto"); }
       else { pImg.removeAttribute("src"); pImg.style.display = "none"; }
     }
     if (rmBtn) rmBtn.style.display = cpDraft.photo ? "inline-flex" : "none";
@@ -6566,7 +6765,7 @@
 
   function resetCpFormV22() {
     cpEditingId = null;
-    cpDraft = { cat: 0, rar: 0, lang: "tl", tag: "General", freq: 1, photo: "" };
+    cpDraft = { cat: 0, rar: 0, lang: "tl", tag: "General", freq: 1, photo: "", photoRatio: "auto" };
     if ($("customTextInput")) $("customTextInput").value = "";
     if ($("customSubInput")) $("customSubInput").value = "";
     if ($("customPhotoInput")) $("customPhotoInput").value = "";
@@ -6662,7 +6861,7 @@
           tx: [val, val, val, val, val, val],
           customSub: subVal, customLang: cpDraft.lang,
           tag: cpDraft.tag, freq: cpDraft.freq,
-          customPhoto: cpDraft.photo || ""
+          customPhoto: cpDraft.photo || "", customPhotoRatio: cpDraft.photoRatio || "auto"
         });
       }
       showToast("Custom card updated!");
@@ -6673,7 +6872,7 @@
         tx: [val, val, val, val, val, val],
         customSub: subVal, customLang: cpDraft.lang,
         tag: cpDraft.tag, freq: cpDraft.freq,
-        customPhoto: cpDraft.photo || "", tone: "spicy"
+        customPhoto: cpDraft.photo || "", customPhotoRatio: cpDraft.photoRatio || "auto", tone: "spicy"
       });
       showToast("Custom card added to deck!");
     }
@@ -6696,6 +6895,8 @@
     if (ct) { cpDraft.tag = ct.getAttribute("data-ctag"); cpSyncPills(); updateCustomPreviewV22(); triggerCpFlipPulse(); return; }
     const cf = e.target.closest("[data-cfreq]");
     if (cf) { cpDraft.freq = parseInt(cf.getAttribute("data-cfreq"), 10) || 1; cpSyncPills(); return; }
+    const pr = e.target.closest("[data-cpr]");
+    if (pr) { cpDraft.photoRatio = pr.getAttribute("data-cpr") || "auto"; cpSyncPills(); updateCustomPreviewV22(); triggerCpFlipPulse(); return; }
     const flt = e.target.closest("[data-cpflt]");
     if (flt) {
       cpFilter = flt.getAttribute("data-cpflt");
@@ -6709,7 +6910,7 @@
       cpEditingId = found.id;
       cpDraft = {
         cat: found.cat, rar: found.rar || 0, lang: found.customLang || "tl",
-        tag: found.tag || "General", freq: found.freq || 1, photo: found.customPhoto || ""
+        tag: found.tag || "General", freq: found.freq || 1, photo: found.customPhoto || "", photoRatio: found.customPhotoRatio || "auto"
       };
       if ($("customTextInput")) $("customTextInput").value = found.tx[0] || "";
       if ($("customSubInput")) $("customSubInput").value = found.customSub || "";
@@ -7094,7 +7295,8 @@
       const p = document.getElementById(pid);
       if (p && appHeader) {
         p.addEventListener("scroll", () => {
-          appHeader.classList.toggle("is-scrolled", p.scrollTop > 18);
+          if (p.scrollTop > 24) appHeader.classList.add("is-scrolled");
+          else if (p.scrollTop < 10) appHeader.classList.remove("is-scrolled");
         }, { passive: true });
       }
     });
@@ -7401,6 +7603,82 @@
     }
 
     syncV32Themes();
+  })();
+
+
+  /* ── V35: AUTO-RESHUFFLE ON OPEN, CRYSTAL FAVORITES & FAVORITES TOGGLE ── */
+  (function initV35Features() {
+    // 1. Automatically reshuffle remaining unopened Tarot Cards & Crystal readings on every app open
+    function shuffleSliceFromCursor(arr, cursor) {
+      for (let i = arr.length - 1; i > cursor; i--) {
+        const j = cursor + Math.floor(Math.random() * (i - cursor + 1));
+        const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+      }
+    }
+    if (Array.isArray(state.deckOrder) && state.deckOrder.length > 0) {
+      if (state.deckCursor >= state.deckOrder.length) state.deckCursor = 0;
+      shuffleSliceFromCursor(state.deckOrder, state.deckCursor);
+    }
+    if (Array.isArray(state.crystalOrder) && state.crystalOrder.length > 0) {
+      if (state.crystalCursor >= state.crystalOrder.length) state.crystalCursor = 0;
+      shuffleSliceFromCursor(state.crystalOrder, state.crystalCursor);
+    }
+    try { updateDeckCounter(); } catch {}
+
+    // 2. Reshuffle 10,000 Crystal Ball readings button in Settings -> Cards
+    const rcBtn = $("reshuffleCrystalBtn");
+    if (rcBtn) {
+      rcBtn.addEventListener("click", () => {
+        shuffleArray(state.crystalOrder);
+        state.crystalCursor = 0;
+        saveState();
+        try { sfxShuffle(); } catch {}
+        toast("10,000 Crystal Ball readings reshuffled!");
+      });
+    }
+
+    // 3. Crystal Ball Favorite button (#gpFavBtn)
+    const gpFavBtn = $("gpFavBtn");
+    const gpFavLbl = $("gpFavLabel");
+    window.__v35SyncGpFav = () => {
+      if (!gpFavBtn) return;
+      const c = state.currentCrystalCard;
+      const faved = !!(c && state.favorites.includes(c.id));
+      gpFavBtn.classList.toggle("is-faved", faved);
+      if (gpFavLbl) gpFavLbl.textContent = faved ? "Saved" : "Save";
+    };
+    if (gpFavBtn) {
+      gpFavBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const c = state.currentCrystalCard;
+        if (!c) return;
+        const idx = state.favorites.indexOf(c.id);
+        if (idx >= 0) {
+          state.favorites.splice(idx, 1);
+          try { sfxFav(false); } catch {}
+          toast("Removed from Saved");
+        } else {
+          state.favorites.unshift(c.id);
+          try { sfxFav(true); } catch {}
+          toast("Crystal reading saved!");
+        }
+        saveState();
+        window.__v35SyncGpFav();
+        renderFavorites();
+      });
+    }
+
+    // 4. Saved / Favorites page toggle (Tarot Cards | Crystal Ball)
+    const favBar = $("favTabBar");
+    if (favBar) {
+      favBar.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-favtab]");
+        if (!b) return;
+        state.favTab = b.getAttribute("data-favtab");
+        try { sfxTap(); } catch {}
+        renderFavorites();
+      });
+    }
   })();
 
 })();
