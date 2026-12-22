@@ -4297,6 +4297,160 @@
   }
   #acc-slime .slime-rel-box span { color: rgba(186, 230, 253, 0.85); }
   #acc-slime .slime-rel-box strong { color: #fff; }
+
+  /* Update 2: Dropped foods & drag ghost */
+  .slime-food-ghost, .slime-dropped-food {
+    position: fixed; z-index: 990;
+    width: 42px; height: 42px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; line-height: 1;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.45), rgba(56,214,255,0.22));
+    border: 1.5px solid rgba(165, 243, 252, 0.72);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), 0 0 14px rgba(56, 214, 255, 0.38);
+    transform: translate(-50%, -50%);
+    pointer-events: none; user-select: none;
+    transition: transform 0.18s ease, opacity 0.25s ease;
+  }
+  .slime-dropped-food {
+    z-index: 954;
+    animation: foodFloat 1.9s ease-in-out infinite;
+  }
+  .slime-dropped-food.eating {
+    transform: translate(-50%, -50%) scale(0.15);
+    opacity: 0;
+  }
+  @keyframes foodFloat {
+    0%, 100% { transform: translate(-50%, -50%) translateY(0px); }
+    50%      { transform: translate(-50%, -50%) translateY(-6px); }
+  }
+  .sqm-food-chip { position: relative; touch-action: none; }
+  .sqm-food-qty {
+    position: absolute; top: 3px; right: 5px;
+    font-size: 8.5px; font-weight: 800; color: #bae6fd;
+    background: rgba(8, 25, 44, 0.75); padding: 1px 4px; border-radius: 6px;
+  }
+
+  /* Update 2: Custom Dialogue Library Manager */
+  .cdl-box {
+    background: rgba(0, 0, 0, 0.18);
+    border: 1px solid rgba(125, 235, 255, 0.18);
+    border-radius: 12px; padding: 8px; margin-top: 6px;
+  }
+  .cdl-row { display: flex; gap: 5px; margin-bottom: 6px; flex-wrap: wrap; align-items: center; }
+  .cdl-input, .cdl-select {
+    padding: 6px 8px; border-radius: 8px;
+    border: 1px solid rgba(145, 235, 255, 0.24);
+    background: rgba(15, 32, 54, 0.9); color: #eefcff;
+    font-size: 11px; outline: none;
+  }
+  .cdl-input { flex: 1; min-width: 120px; }
+  .cdl-select { font-size: 10.5px; }
+  .cdl-pers-checks { display: flex; gap: 5px; flex-wrap: wrap; margin: 4px 0 6px; }
+  .cdl-pchk {
+    display: inline-flex; align-items: center; gap: 3px;
+    font-size: 10px; color: #dbeafe; background: rgba(255,255,255,0.06);
+    padding: 3px 6px; border-radius: 8px; cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.14);
+  }
+  .cdl-list { display: flex; flex-direction: column; gap: 5px; max-height: 200px; overflow-y: auto; margin-top: 6px; }
+  .cdl-item {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(145, 235, 255, 0.16);
+    border-radius: 10px; padding: 6px 8px; font-size: 11px;
+  }
+  .cdl-item.disabled { opacity: 0.48; }
+  .cdl-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+  .cdl-item-txt { flex: 1; color: #f0fdff; font-weight: 600; word-break: break-word; }
+  .cdl-item-meta { font-size: 9.5px; color: rgba(186, 230, 253, 0.78); margin-top: 3px; }
+  .cdl-item-acts { display: flex; gap: 4px; margin-top: 5px; flex-wrap: wrap; }
+  .cdl-btn {
+    border: 1px solid rgba(145, 235, 255, 0.25);
+    background: rgba(255, 255, 255, 0.08); color: #e8fcff;
+    border-radius: 7px; padding: 3px 7px; font-size: 9.5px; font-weight: 700; cursor: pointer;
+  }
+  .cdl-btn.danger { border-color: rgba(244, 63, 94, 0.5); color: #fecdd3; background: rgba(225, 29, 72, 0.22); }
+  .cdl-btn.primary { border-color: rgba(56, 214, 255, 0.75); background: rgba(56, 214, 255, 0.28); }
+  .cdl-confirm {
+    margin-top: 5px; padding: 5px 7px; border-radius: 8px;
+    background: rgba(225, 29, 72, 0.2); border: 1px solid rgba(251, 113, 133, 0.45);
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 10px;
+  }
+
+
+  /* Major Expansion: Weather & Night Overlay */
+  #slimeEnvOverlay {
+    position: fixed; inset: 0; pointer-events: none !important; z-index: 948;
+    transition: background 0.6s ease;
+  }
+  #slimeEnvOverlay.night { background: radial-gradient(circle at 80% 15%, rgba(167,139,250,0.12), rgba(5, 10, 28, 0.34)); }
+  #slimeEnvOverlay.sleep-mode { background: radial-gradient(circle at 50% 25%, rgba(99,102,241,0.18), rgba(4, 8, 22, 0.44)); }
+
+  /* World toys */
+  .slime-world-toy {
+    position: fixed; z-index: 953; width: 42px; height: 42px;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 24px; cursor: grab; touch-action: none; user-select: none;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.42), rgba(167,139,250,0.22));
+    border: 1.5px solid rgba(196, 181, 253, 0.72);
+    box-shadow: 0 5px 14px rgba(0,0,0,0.35), 0 0 12px rgba(167,139,250,0.3);
+    transform: translate(-50%, -50%);
+    transition: transform 0.2s cubic-bezier(.22,1,.36,1);
+  }
+  .slime-world-toy.bounce { transform: translate(-50%, -50%) scale(1.25) rotate(14deg); }
+
+  /* 5-tab Quick Menu grid */
+  .sqm-tabs { grid-template-columns: repeat(5, 1fr) !important; }
+  .sqm-tab { font-size: 9.2px !important; padding: 6px 2px !important; }
+
+  /* Mini-game & Journal overlay modal */
+  #slimeModal {
+    position: fixed; inset: 0; z-index: 1050;
+    background: rgba(4, 12, 26, 0.80);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    display: none; align-items: center; justify-content: center; padding: 14px;
+  }
+  #slimeModal.open { display: flex; }
+  .sm-card {
+    width: min(390px, 100%); max-height: 86vh; overflow-y: auto;
+    border-radius: 22px; padding: 14px;
+    background: linear-gradient(165deg, rgba(10, 30, 52, 0.98), rgba(15, 42, 72, 0.98));
+    border: 1px solid rgba(125, 235, 255, 0.45);
+    color: #eefcff; box-shadow: 0 20px 54px rgba(0,0,0,0.62);
+  }
+  .sm-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .sm-head strong { font-size: 14px; color: #7ee8fa; }
+  .mg-arena {
+    position: relative; width: 100%; height: 270px; border-radius: 16px;
+    background: radial-gradient(circle at 50% 30%, rgba(56,214,255,0.16), rgba(4, 16, 32, 0.88));
+    border: 1px solid rgba(125,235,255,0.3); overflow: hidden; touch-action: none;
+  }
+  .mg-target {
+    position: absolute; transform: translate(-50%, -50%);
+    font-size: 28px; cursor: pointer; user-select: none;
+    background: none; border: none; padding: 4px;
+    transition: transform 0.12s ease;
+  }
+  .mg-target:active { transform: translate(-50%, -50%) scale(0.8); }
+  .mg-hud { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; margin-bottom: 8px; color: #bae6fd; }
+  .mg-mem-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 10px; height: 100%; align-content: center; }
+  .mg-mem-card {
+    height: 54px; border-radius: 12px; font-size: 22px; cursor: pointer;
+    border: 1px solid rgba(145,235,255,0.35); background: rgba(56,214,255,0.16); color: #fff;
+  }
+  .mg-mem-card.open { background: rgba(255,255,255,0.22); }
+  .mg-mem-card.matched { opacity: 0.45; background: rgba(52,211,153,0.28); border-color: #34d399; }
+  .mg-list-item {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 8px 10px; border-radius: 12px; margin-bottom: 6px;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(125,235,255,0.18);
+    font-size: 11.5px;
+  }
+  .mg-list-item small { display: block; color: rgba(186,230,253,0.75); font-size: 9.8px; }
+  .trait-row { display: flex; align-items: center; gap: 6px; font-size: 10px; margin-bottom: 4px; }
+  .trait-row span { width: 82px; color: #bae6fd; }
+  .trait-bar { flex: 1; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; }
+  .trait-bar i { display: block; height: 100%; background: linear-gradient(90deg, #38d6ff, #a78bfa); }
+
 </style>
 
 </head>
@@ -4838,15 +4992,24 @@
         <div class="acc-item" id="acc-slime">
           <button type="button" class="acc-btn" data-acc="acc-slime">
             <div class="acc-txt">
-              <div class="acc-t">Hener · Liquid Slime Companion</div>
+              <div class="acc-t" id="accSlimeTitle">My Slime · Liquid Companion</div>
               <div class="acc-sub" id="sub-slime">On · Good · 30/30 Magic · Lv.1</div>
             </div>
             <span class="acc-chev">▾</span>
           </button>
           <div class="acc-body">
             <div class="slime-toggle-row">
-              <span>Enable Hener</span>
-              <button type="button" class="slime-sw on" id="slimeSetEnabled" aria-label="Enable Hener"></button>
+              <span>Enable Companion</span>
+              <button type="button" class="slime-sw on" id="slimeSetEnabled" aria-label="Enable Companion"></button>
+            </div>
+
+            <div class="slime-sec-hd">Pet Identity</div>
+            <div class="opt-label">Custom Pet Name (<span id="slimeCurNameLbl">My Slime</span>)</div>
+            <div style="display:flex;gap:5px;margin-top:4px;flex-wrap:wrap;">
+              <input id="slimeNameInput" class="cdl-input" type="text" maxlength="24" placeholder="Enter pet name..." />
+              <button type="button" class="opt-pill" id="slimeNameSaveBtn">Save</button>
+              <button type="button" class="opt-pill" id="slimeNameCancelBtn">Cancel</button>
+              <button type="button" class="opt-pill" id="slimeNameResetBtn">Default</button>
             </div>
 
             <div class="slime-rel-box" id="slimeRelBox">
@@ -4874,6 +5037,16 @@
               <span>Spontaneous Water Magic</span>
               <button type="button" class="slime-sw on" id="slimeSetAutoMagic" aria-label="Spontaneous Water Magic"></button>
             </div>
+            <div class="slime-toggle-row">
+              <span>Continuous Movement Mode</span>
+              <button type="button" class="slime-sw on" id="slimeSetContMove" aria-label="Continuous Movement Mode"></button>
+            </div>
+            <div class="opt-label" style="margin-top:6px;">Movement Speed</div>
+            <div class="pill-grid" id="slimeMoveSpeedGrid"></div>
+            <div class="opt-label" style="margin-top:6px;">Movement Frequency</div>
+            <div class="pill-grid" id="slimeMoveFreqGrid"></div>
+            <div class="opt-label" style="margin-top:6px;">Movement Area</div>
+            <div class="pill-grid" id="slimeMoveAreaGrid"></div>
             <div class="opt-label" style="margin-top:8px;">Activity Frequency</div>
             <div class="pill-grid" id="slimeFreqGrid"></div>
 
@@ -4914,7 +5087,11 @@
             <div class="pill-grid" id="slimeLangGrid"></div>
 
             <div class="slime-sec-hd">Appearance</div>
-            <div class="opt-label">Water Color</div>
+            <div class="slime-toggle-row">
+              <span>Auto Rainbow Color</span>
+              <button type="button" class="slime-sw" id="slimeSetAutoRainbow" aria-label="Auto Rainbow Color"></button>
+            </div>
+            <div class="opt-label" style="margin-top:6px;">Manual Water Color</div>
             <div class="pill-grid" id="slimeColorGrid"></div>
             <div class="opt-label" style="margin-top:8px;">Water Transparency (<span id="slimeAlphaVal">74%</span>)</div>
             <input type="range" id="slimeAlphaRange" min="25" max="95" value="74" />
@@ -4932,6 +5109,11 @@
             <input type="range" id="slimeAnimRange" min="25" max="100" value="85" />
             <div class="opt-label" style="margin-top:8px;">SFX Volume (<span id="slimeVolVal">60%</span>)</div>
             <input type="range" id="slimeVolRange" min="0" max="100" value="60" />
+            <div class="slime-toggle-row"><span>Tap / Poke / Squish Sounds</span><button type="button" class="slime-sw on" id="slimeSetSfxTap" aria-label="Tap Sounds"></button></div>
+            <div class="slime-toggle-row"><span>Drag / Release Water Sounds</span><button type="button" class="slime-sw on" id="slimeSetSfxDrag" aria-label="Drag Sounds"></button></div>
+            <div class="slime-toggle-row"><span>Petting Water Sounds</span><button type="button" class="slime-sw on" id="slimeSetSfxPet" aria-label="Pet Sounds"></button></div>
+            <div class="slime-toggle-row"><span>Eating Munch Sounds</span><button type="button" class="slime-sw on" id="slimeSetSfxEat" aria-label="Eating Sounds"></button></div>
+            <div class="slime-toggle-row"><span>Magic &amp; Morph Sounds</span><button type="button" class="slime-sw on" id="slimeSetSfxMagic" aria-label="Magic Sounds"></button></div>
 
             <div class="slime-sec-hd">Interaction &amp; Performance</div>
             <div class="slime-toggle-row">
@@ -4977,10 +5159,64 @@
             <div class="slime-sec-hd">Favorite Transformations</div>
             <div class="pill-grid" id="slimeFavMorphGrid"></div>
 
-            <div class="slime-sec-hd">Custom Phrase</div>
-            <div style="display:flex;gap:6px;margin-top:4px;">
-              <input id="slimeSetPhraseInput" type="text" maxlength="90" placeholder="Add a custom phrase for Hener..." style="flex:1;padding:8px 10px;border-radius:10px;border:1px solid rgba(145,235,255,.24);background:rgba(255,255,255,.07);color:#fff;font-size:12px;outline:none;" />
-              <button type="button" class="opt-pill" id="slimeSetAddPhraseBtn">Save</button>
+            <div class="slime-sec-hd">Custom Dialogue Library</div>
+            <div class="cdl-box">
+              <div class="cdl-row">
+                <input id="cdlPhraseInput" class="cdl-input" type="text" maxlength="100" placeholder="Write a custom phrase..." />
+              </div>
+              <div class="cdl-row">
+                <select id="cdlLangSelect" class="cdl-select" aria-label="Phrase Language">
+                  <option value="en">English</option>
+                  <option value="tl">Filipino</option>
+                  <option value="ilo">Ilocano</option>
+                  <option value="other">Other / Custom</option>
+                </select>
+                <select id="cdlCatSelect" class="cdl-select" aria-label="Phrase Category">
+                  <option value="greeting">Greeting</option>
+                  <option value="joke">Joke</option>
+                  <option value="reaction">Reaction</option>
+                  <option value="compliment">Compliment</option>
+                  <option value="sarcasm">Sarcasm</option>
+                  <option value="feeding">Feeding</option>
+                  <option value="magic">Magic</option>
+                  <option value="transformation">Transformation</option>
+                  <option value="card">Card Result</option>
+                  <option value="ball">Magic Ball Result</option>
+                  <option value="favorites">Favorites</option>
+                  <option value="history">History</option>
+                  <option value="settings">Settings</option>
+                  <option value="random">Random Dialogue</option>
+                  <option value="custom">Custom</option>
+                </select>
+              </div>
+              <div class="cdl-pers-checks" id="cdlPersChecks">
+                <label class="cdl-pchk"><input type="checkbox" value="good" checked /> Good</label>
+                <label class="cdl-pchk"><input type="checkbox" value="bad" checked /> Bad</label>
+                <label class="cdl-pchk"><input type="checkbox" value="evil" checked /> Evil</label>
+                <label class="cdl-pchk"><input type="checkbox" value="adaptive" checked /> Adaptive</label>
+              </div>
+              <div class="cdl-row">
+                <button type="button" class="cdl-btn primary" id="cdlSaveBtn">Add Phrase</button>
+                <button type="button" class="cdl-btn" id="cdlCancelEditBtn" style="display:none;">Cancel</button>
+              </div>
+              <div class="cdl-row" style="margin-top:8px;border-top:1px solid rgba(125,235,255,0.14);padding-top:6px;">
+                <input id="cdlSearchInput" class="cdl-input" type="text" placeholder="Search phrases..." />
+                <select id="cdlFilterLang" class="cdl-select" aria-label="Filter Language">
+                  <option value="all">All Langs</option>
+                  <option value="en">EN</option>
+                  <option value="tl">TL</option>
+                  <option value="ilo">ILO</option>
+                  <option value="other">Other</option>
+                </select>
+                <select id="cdlFilterPers" class="cdl-select" aria-label="Filter Personality">
+                  <option value="all">All Modes</option>
+                  <option value="good">Good</option>
+                  <option value="bad">Bad</option>
+                  <option value="evil">Evil</option>
+                  <option value="adaptive">Adaptive</option>
+                </select>
+              </div>
+              <div class="cdl-list" id="cdlList"></div>
             </div>
             <div style="display:flex;gap:6px;margin-top:10px;">
               <button type="button" class="opt-pill" id="slimeSetPreviewBtn" style="flex:1;">Preview Line</button>
@@ -11596,6 +11832,7 @@
 
 
 <!-- Hener · 3D Liquid Water Slime Companion Overlay -->
+<div id="slimeEnvOverlay" aria-hidden="true"></div>
 <canvas id="slimeWebglCanvas" aria-hidden="true"></canvas>
 <canvas id="slimeVfxCanvas" aria-hidden="true"></canvas>
 <div id="slimeHitbox" role="button" tabindex="0" aria-label="Hener 3D Liquid Slime Companion — tap, double-tap, pet, drag, swipe, or hold for menu"></div>
@@ -11604,7 +11841,7 @@
 <div id="slimeQuickMenu" role="dialog" aria-label="Hener Companion Menu">
   <div class="sqm-head">
     <div class="sqm-title">
-      <strong>Hener · Water Companion</strong>
+      <strong id="sqmPetNameTitle">My Slime · Water Companion</strong>
       <span id="sqmMoodLbl">Good · Idle · Form: Water Circle</span>
     </div>
     <div class="sqm-head-acts">
@@ -11621,7 +11858,7 @@
   </div>
 
   <div class="sqm-bond-bar">
-    <span id="sqmBondLbl">Lv.1 · ♥ 0</span>
+    <span id="sqmBondLbl">Lv.1 · 🪙 0</span>
     <div class="sqm-bond-track"><div class="sqm-bond-fill" id="sqmBondFill"></div></div>
     <span id="sqmGameLbl"></span>
   </div>
@@ -11629,8 +11866,9 @@
   <div class="sqm-tabs">
     <button type="button" class="sqm-tab active" data-sqm-tab="morph">Morph (58)</button>
     <button type="button" class="sqm-tab" data-sqm-tab="magic">Magic (30)</button>
-    <button type="button" class="sqm-tab" data-sqm-tab="feed">Feed (10)</button>
-    <button type="button" class="sqm-tab" data-sqm-tab="style">Style</button>
+    <button type="button" class="sqm-tab" data-sqm-tab="feed">Feed</button>
+    <button type="button" class="sqm-tab" data-sqm-tab="play">Play</button>
+    <button type="button" class="sqm-tab" data-sqm-tab="style">More</button>
   </div>
 
   <div class="sqm-pane active" data-sqm-pane="morph">
@@ -11658,7 +11896,33 @@
 
   <div class="sqm-pane" data-sqm-pane="feed">
     <div class="sqm-grid" id="sqmFeedGrid"></div>
-    <div class="sqm-note" id="sqmFeedNote">Treat Hener to magical water foods! Favorite foods shift based on personality.</div>
+    <div class="sqm-row" style="margin-top:7px;">
+      <button type="button" class="sqm-icon-btn" id="sqmRefillFoodBtn" style="flex:1;">Refill Foods (+5)</button>
+    </div>
+    <div class="sqm-note" id="sqmFeedNote">Drag any food out onto the screen &amp; drop it — your slime will swim over and eat it! Or tap once to feed immediately.</div>
+  </div>
+
+  
+  <div class="sqm-pane" data-sqm-pane="play">
+    <div class="sqm-cat-lbl">Mini-Games (Earn Coins &amp; XP)</div>
+    <div class="sqm-grid">
+      <button type="button" class="sqm-chip" data-mg="stars"><span class="em">⭐</span><span>Catch Stars</span></button>
+      <button type="button" class="sqm-chip" data-mg="bubbles"><span class="em">🫧</span><span>Bubble Pop</span></button>
+      <button type="button" class="sqm-chip" data-mg="memory"><span class="em">🃏</span><span>Memory</span></button>
+      <button type="button" class="sqm-chip" data-mg="react"><span class="em">⚡</span><span>Reaction</span></button>
+      <button type="button" class="sqm-chip" data-mg="light"><span class="em">✨</span><span>Follow Light</span></button>
+      <button type="button" class="sqm-chip" data-mg="hoop"><span class="em">🏀</span><span>Slime Hoop</span></button>
+      <button type="button" class="sqm-chip" data-mg="hide"><span class="em">👀</span><span>Hide &amp; Seek</span></button>
+      <button type="button" class="sqm-chip" id="sqmSleepBtn"><span class="em">😴</span><span>Sleep / Wake</span></button>
+      <button type="button" class="sqm-chip" id="sqmJournalBtn"><span class="em">📖</span><span>Journals</span></button>
+    </div>
+    <div class="sqm-cat-lbl">Interactive Toys (Tap to Drop!)</div>
+    <div class="sqm-grid" id="sqmToyGrid"></div>
+    <div class="sqm-row" style="margin-top:6px;">
+      <button type="button" class="sqm-icon-btn" id="sqmClearToysBtn" style="flex:1;">Clear Toys</button>
+    </div>
+    <div class="sqm-cat-lbl">Environment &amp; Weather</div>
+    <div class="sqm-grid" id="sqmWeatherGrid"></div>
   </div>
 
   <div class="sqm-pane" data-sqm-pane="style">
@@ -11678,14 +11942,25 @@
     </div>
 
     <div class="sqm-row" style="margin-top:9px;">
-      <input id="sqmCustomLineInput" class="sqm-input" type="text" maxlength="90" placeholder="Add a custom phrase for Hener..." />
+      <input id="sqmNameInput" class="sqm-input" type="text" maxlength="24" placeholder="Rename your slime..." /><button type="button" class="sqm-icon-btn" id="sqmSaveNameBtn">Rename</button></div><div class="sqm-row" style="margin-top:7px;"><input id="sqmCustomLineInput" class="sqm-input" type="text" maxlength="90" placeholder="Quick add phrase..." />
       <button type="button" class="sqm-icon-btn" id="sqmAddLineBtn">Say</button>
     </div>
 
     <div class="sqm-row" style="margin-top:9px;">
       <button type="button" class="sqm-icon-btn" id="sqmPreviewPhraseBtn" style="flex:1;">Preview Line</button>
+      <button type="button" class="sqm-icon-btn" id="sqmEvoBtn" style="flex:1;">Traits</button>
       <button type="button" class="sqm-icon-btn" id="sqmOpenSetBtn" style="flex:1;">All Settings</button>
     </div>
+  </div>
+</div>
+
+<div id="slimeModal" role="dialog" aria-modal="true" aria-label="Companion Activity">
+  <div class="sm-card">
+    <div class="sm-head">
+      <strong id="smTitle">Activity</strong>
+      <button type="button" class="sqm-icon-btn" id="smCloseBtn">✕</button>
+    </div>
+    <div id="smBody"></div>
   </div>
 </div>
 
@@ -11694,8 +11969,8 @@
 (() => {
   "use strict";
 
-  const STORE_KEY = "mammadto_hener_cfg_v5";
-  const LEGACY_KEYS = ["mammadto_slime_cfg_v4"];
+  const STORE_KEY = "mammadto_slime_cfg_v6";
+  const LEGACY_KEYS = ["mammadto_hener_cfg_v5", "mammadto_slime_cfg_v4"];
 
   const COLORS = [
     { id: "aqua",   name: "Crystal Water", hex: "#38d6ff", deep: "#0284c7", core: "#e0fbff", rim: "#9ef6ff", cheek: "#ff8ab8" },
@@ -11795,7 +12070,12 @@
         { id: "crown",       label: "Crown",       em: "👑" },
         { id: "rocket",      label: "Rocket",      em: "🚀" },
         { id: "cube",        label: "Ice Cube",    em: "🧊" },
-        { id: "hat",         label: "Magic Hat",   em: "🧙" }
+        { id: "hat",         label: "Magic Hat",   em: "🧙" },
+        { id: "golden",      label: "Golden ★",    em: "✨" },
+        { id: "galaxy",      label: "Galaxy ★",    em: "🌌" },
+        { id: "celestial",   label: "Celestial ★", em: "🌟" },
+        { id: "crystal_rare",label: "Crystal ★",   em: "🔷" },
+        { id: "shadow",      label: "Shadow ★",    em: "🌑" }
       ]
     }
   ];
@@ -11849,6 +12129,57 @@
     { id: "frosted_dew",  label: "Frosted Dew",      em: "🧊", pers: ["evil"],            mood: "surprised",    color: "#bae6fd" },
     { id: "mermaid_fruit",label: "Mermaid Fruit",    em: "🍑", pers: ["good","adaptive"], mood: "affectionate", color: "#ff7bc2" },
     { id: "magic_melon",  label: "Magic Melon",      em: "🍉", pers: ["bad","good"],      mood: "excited",      color: "#34d399" }
+  ];
+
+
+  const TOYS = [
+    { id: "ball",      label: "Ball",       em: "⚽", mood: "playful" },
+    { id: "duck",      label: "Duck",       em: "🦆", mood: "happy" },
+    { id: "plush",     label: "Plush",      em: "🧸", mood: "affectionate" },
+    { id: "bouncy",    label: "Bouncy",     em: "🔴", mood: "excited" },
+    { id: "bubmach",   label: "Bubbles",    em: "🫧", mood: "playful" },
+    { id: "trampoline",label: "Trampoline", em: "🟦", mood: "excited" },
+    { id: "wand",      label: "Wand",       em: "🪄", mood: "curious" },
+    { id: "star_toy",  label: "Glow Star",  em: "⭐", mood: "proud" },
+    { id: "musicbox",  label: "Music Box",  em: "🎶", mood: "relaxed" },
+    { id: "balloon",   label: "Balloon",    em: "🎈", mood: "happy" }
+  ];
+
+  const WEATHERS = [
+    { id: "off",      label: "Clear",     em: "☀️" },
+    { id: "night",    label: "Night",     em: "🌙" },
+    { id: "rain",     label: "Rain",      em: "🌧️" },
+    { id: "wind",     label: "Wind",      em: "💨" },
+    { id: "firefly",  label: "Fireflies", em: "✨" },
+    { id: "petals",   label: "Petals",    em: "🌸" }
+  ];
+
+  const SECRETS = [
+    { id: "sec_tap10",   title: "Hyper Tapper",      desc: "Tap the slime rapidly 5+ times in a row.", reward: "+25 Coins" },
+    { id: "sec_games3",  title: "Arcade Champion",   desc: "Finish 3 mini-games.", reward: "+30 Coins" },
+    { id: "sec_toys3",   title: "Toy Collector",     desc: "Play with 3 different toys.", reward: "+20 Coins" },
+    { id: "sec_aligned", title: "Twin Destiny",      desc: "Witness a Fate Aligned 2-card reading.", reward: "+35 Coins" },
+    { id: "sec_dreamer", title: "Sweet Dreamer",     desc: "Put the slime to sleep and wake it up.", reward: "+20 Coins" },
+    { id: "sec_rainbow", title: "Prism Guardian",    desc: "Enable Auto Rainbow Color.", reward: "+15 Coins" }
+  ];
+
+  const REL_TIERS = [
+    [0, "Stranger"], [25, "Acquaintance"], [65, "Friend"],
+    [130, "Close Friend"], [220, "Best Friend"], [350, "Special Companion"]
+  ];
+  function getRelTier(xp) {
+    let t = "Stranger";
+    for (const [min, name] of REL_TIERS) if (xp >= min) t = name;
+    return t;
+  }
+
+  const DREAMS = [
+    "floating through a sparkling jelly ocean",
+    "catching glowing shooting stars",
+    "playing hide-and-seek with baby clouds",
+    "reading giant glowing Tarot cards",
+    "having a tea party with rubber ducks",
+    "turning into a giant shimmering galaxy orb"
   ];
 
   /* ===== Personality × Language Dialogue Bank (EN, Filipino, Ilocano) ===== */
@@ -12139,6 +12470,19 @@
     favMorphs: ["axolotl", "seahorse", "otter", "water_dragon", "lotus_bloom", "jellyfish", "whale", "copy", "globe", "crown", "diamond"],
     customPhrases: [],
     // Relationship & memory
+    petName: "My Slime",
+    autoRainbow: false,
+    continuousMove: true,
+    moveSpeed: "normal",          // slow | normal | fast
+    moveFreq: "normal",           // low | normal | high
+    moveArea: "wide",             // small | normal | wide
+    sfxTap: true,
+    sfxDrag: true,
+    sfxPet: true,
+    sfxEat: true,
+    sfxMagic: true,
+    customEntries: [],
+    foodInv: {},
     bondXp: 0,
     affection: 10,
     trust: 10,
@@ -12148,7 +12492,20 @@
     magicCounts: {},
     morphCounts: {},
     foodCounts: {},
-    milestones: []
+    milestones: [],
+    coins: 20,
+    energy: 100,
+    sleeping: false,
+    autoSleep: true,
+    evoEnabled: true,
+    weather: "off",
+    gamesPlayed: 0,
+    bestScores: {},
+    toysUsed: [],
+    traits: { friendliness: 50, playfulness: 45, affection: 40, curiosity: 55, mischief: 20, confidence: 45, energy: 85, patience: 60, magicAffinity: 35 },
+    journal: [],
+    secrets: [],
+    discoveredDreams: []
   };
 
   function migrateMagicList(list) {
@@ -12187,6 +12544,23 @@
       };
       if (p.freq === "chill") out.freq = "rare";
       if (p.freq === "playful") out.freq = "frequent";
+      if (typeof out.petName !== "string" || !out.petName.trim()) out.petName = "My Slime";
+      if (typeof out.autoRainbow !== "boolean") out.autoRainbow = false;
+      if (typeof out.continuousMove !== "boolean") out.continuousMove = true;
+      // Migrate legacy string phrases into structured customEntries
+      if (Array.isArray(p.customEntries) && p.customEntries.length) {
+        out.customEntries = p.customEntries.filter(e => e && typeof e.text === "string");
+      } else if (Array.isArray(p.customPhrases) && p.customPhrases.length) {
+        out.customEntries = p.customPhrases.map((txt, idx) => ({
+          id: "mig_" + idx + "_" + Date.now(),
+          text: String(txt),
+          lang: out.lang || "en",
+          personalities: ["good", "bad", "evil", "adaptive"],
+          category: "random",
+          enabled: true
+        }));
+      }
+      out.foodInv = Object.fromEntries(FOODS.map(f => [f.id, (p.foodInv && typeof p.foodInv[f.id] === "number") ? p.foodInv[f.id] : 5]));
       return out;
     } catch (_) { return cloneDefaults(); }
   }
@@ -12196,8 +12570,17 @@
       allowedMagic: [...ALL_MAGIC_IDS],
       favMorphs: [...DEFAULT_CFG.favMorphs],
       customPhrases: [],
+      petName: "My Slime",
+      autoRainbow: false,
+      continuousMove: true,
+      customEntries: [],
+      foodInv: Object.fromEntries(FOODS.map(f => [f.id, 5])),
       discoveredMorphs: ["slime"],
-      magicCounts: {}, morphCounts: {}, foodCounts: {}, milestones: []
+      magicCounts: {}, morphCounts: {}, foodCounts: {}, milestones: [],
+      coins: 20, energy: 100, sleeping: false, autoSleep: true, evoEnabled: true,
+      weather: "off", gamesPlayed: 0, bestScores: {}, toysUsed: [],
+      traits: { friendliness: 50, playfulness: 45, affection: 40, curiosity: 55, mischief: 20, confidence: 45, energy: 85, patience: 60, magicAffinity: 35 },
+      journal: [], secrets: [], discoveredDreams: []
     };
   }
   function saveCfg() { try { localStorage.setItem(STORE_KEY, JSON.stringify(cfg)); } catch (_) {} }
@@ -12238,13 +12621,38 @@
     say(`🏆 ${msg} ${pickLine("milestone")}`, 3400);
   }
 
+
+  function logJournal(title, desc, icon = "📖") {
+    if (!Array.isArray(cfg.journal)) cfg.journal = [];
+    cfg.journal.unshift({ title, desc, icon, at: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) });
+    cfg.journal = cfg.journal.slice(0, 40);
+    saveCfg();
+  }
+  function unlockSecret(id) {
+    if (!Array.isArray(cfg.secrets)) cfg.secrets = [];
+    if (cfg.secrets.includes(id)) return;
+    const s = SECRETS.find(x => x.id === id);
+    cfg.secrets.push(id);
+    cfg.coins = (cfg.coins || 0) + 25;
+    logJournal("Secret: " + (s ? s.title : id), s ? s.desc : "", "🏆");
+    saveCfg(); updateBondUI();
+    spawnVfx(state.x, state.y, "rainbow", 20); spawnRing(state.x, state.y, "#fde047");
+    SFX.play("chime");
+    say(`Secret Unlocked: ${s ? s.title : id}! (+25🪙)`, 3400, true);
+  }
+  function bumpTrait(key, amt = 2) {
+    if (!cfg.evoEnabled) return;
+    if (!cfg.traits) cfg.traits = { friendliness: 50, playfulness: 45, affection: 40, curiosity: 55, mischief: 20, confidence: 45, energy: 85, patience: 60, magicAffinity: 35 };
+    cfg.traits[key] = Math.max(0, Math.min(100, (cfg.traits[key] || 40) + amt));
+  }
+
   function updateBondUI() {
     const xp = cfg.bondXp || 0;
     const lv = Math.floor(xp / 25) + 1;
     const pct = ((xp % 25) / 25) * 100;
     const lbl = document.getElementById("sqmBondLbl");
     const fill = document.getElementById("sqmBondFill");
-    if (lbl) lbl.textContent = `Lv.${lv} · ♥ ${xp}`;
+    if (lbl) lbl.textContent = `Lv.${lv} ${getRelTier(xp)} · 🪙 ${cfg.coins || 0}`;
     if (fill) fill.style.width = Math.max(8, pct) + "%";
   }
 
@@ -12304,11 +12712,11 @@
         o.type = "sine"; o.frequency.setValueAtTime(280, t); o.frequency.exponentialRampToValueAtTime(640, t + 0.08); o.frequency.exponentialRampToValueAtTime(340, t + 0.19);
         g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(vol, t + 0.018); g.gain.exponentialRampToValueAtTime(0.0008, t + 0.21);
         o.start(t); o.stop(t + 0.22);
-      } else if (type === "morph") {
+      } else if (type === "morph") { if (!cfg.sfxMagic) return;
         o.type = "triangle"; o.frequency.setValueAtTime(340, t); o.frequency.exponentialRampToValueAtTime(790, t + 0.15);
         g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(vol * 0.85, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0008, t + 0.22);
         o.start(t); o.stop(t + 0.24);
-      } else if (type === "spell") {
+      } else if (type === "spell") { if (!cfg.sfxMagic) return;
         o.type = "sine"; o.frequency.setValueAtTime(620, t); o.frequency.setValueAtTime(930, t + 0.06); o.frequency.setValueAtTime(1240, t + 0.12);
         g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(vol * 0.82, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0008, t + 0.34);
         o.start(t); o.stop(t + 0.35);
@@ -12316,11 +12724,37 @@
         o.type = "sawtooth"; o.frequency.setValueAtTime(920, t); o.frequency.exponentialRampToValueAtTime(180, t + 0.11);
         g.gain.setValueAtTime(vol * 0.5, t); g.gain.exponentialRampToValueAtTime(0.0008, t + 0.12);
         o.start(t); o.stop(t + 0.13);
-      } else if (type === "nom") {
+      } else if (type === "nom") { if (!cfg.sfxEat) return;
         o.type = "triangle"; o.frequency.setValueAtTime(390, t); o.frequency.exponentialRampToValueAtTime(260, t + 0.07);
         o.frequency.setValueAtTime(450, t + 0.08); o.frequency.exponentialRampToValueAtTime(290, t + 0.16);
         g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(vol * 0.8, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0008, t + 0.19);
         o.start(t); o.stop(t + 0.2);
+      } else if (type === "tap") {
+        // Soft watery plop
+        if (!cfg.sfxTap) return;
+        o.type = "sine"; o.frequency.setValueAtTime(340, t); o.frequency.exponentialRampToValueAtTime(620, t + 0.05); o.frequency.exponentialRampToValueAtTime(260, t + 0.12);
+        g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(vol * 1.1, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0008, t + 0.13);
+        o.start(t); o.stop(t + 0.14);
+      } else if (type === "poke") {
+        if (!cfg.sfxTap) return;
+        o.type = "sine"; o.frequency.setValueAtTime(520, t); o.frequency.exponentialRampToValueAtTime(980, t + 0.065);
+        g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0008, t + 0.08);
+        o.start(t); o.stop(t + 0.09);
+      } else if (type === "squish") {
+        if (!cfg.sfxTap) return;
+        o.type = "triangle"; o.frequency.setValueAtTime(240, t); o.frequency.exponentialRampToValueAtTime(420, t + 0.07); o.frequency.exponentialRampToValueAtTime(190, t + 0.18);
+        g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(vol * 0.95, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0008, t + 0.2);
+        o.start(t); o.stop(t + 0.21);
+      } else if (type === "drag") {
+        if (!cfg.sfxDrag) return;
+        o.type = "sine"; o.frequency.setValueAtTime(260, t); o.frequency.exponentialRampToValueAtTime(340, t + 0.07);
+        g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(vol * 0.42, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0008, t + 0.09);
+        o.start(t); o.stop(t + 0.1);
+      } else if (type === "pet") {
+        if (!cfg.sfxPet) return;
+        o.type = "sine"; o.frequency.setValueAtTime(420, t); o.frequency.exponentialRampToValueAtTime(600, t + 0.08); o.frequency.exponentialRampToValueAtTime(460, t + 0.17);
+        g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(vol * 0.72, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0008, t + 0.18);
+        o.start(t); o.stop(t + 0.19);
       } else {
         o.type = "sine"; o.frequency.setValueAtTime(580, t); o.frequency.exponentialRampToValueAtTime(220, t + 0.09);
         g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0008, t + 0.1);
@@ -12328,6 +12762,10 @@
       }
     }
   };
+  // Reliable audio unlock on first genuine gesture
+  ["pointerdown", "touchstart", "click", "keydown"].forEach(ev => {
+    window.addEventListener(ev, () => SFX.unlock(), { once: true, passive: true });
+  });
 
   /* ===== DOM Refs ===== */
   const webglCanvas = document.getElementById("slimeWebglCanvas");
@@ -12343,6 +12781,7 @@
   const sqmMoodLbl = document.getElementById("sqmMoodLbl");
 
   let vw = window.innerWidth, vh = window.innerHeight;
+  let consumeFoodFn = null;
   let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
   /* ===== Autonomous 14-State Behavior FSM ===== */
@@ -12381,23 +12820,59 @@
     lastInteractAt: performance.now(), idleWarned: false, awayAt: 0,
     nextAutoAt: performance.now() + 4200,
     petHeat: 0, eatBounceUntil: 0, invisibleUntil: 0,
-    blushBoost: 0
+    blushBoost: 0,
+    droppedFoods: [],
+    targetFood: null,
+    eatStage: 0,
+    eatStageAt: 0,
+    foodTempColorUntil: 0,
+    foodTempColor: null,
+    dualArcUntil: 0,
+    dualArcX1: 0, dualArcY1: 0, dualArcX2: 0, dualArcY2: 0,
+    lastDragSfxAt: 0,
+    mouthOpenUntil: 0,
+    worldToys: [],
+    targetToy: null,
+    mgTimer: null
   };
 
-  function pickLine(key) {
+  const KEY_TO_CAT = {
+    hello: "greeting", welcome_back: "greeting", idle: "random", self_joke: "joke",
+    pet: "compliment", poke: "reaction", rapid_tap: "reaction",
+    yes: "card", no_laugh: "card", maybe_tease: "card", rapid_flip: "card", shuffle: "card",
+    crystal_tease: "ball", settings_open: "settings", fav_saved: "favorites",
+    magic: "magic", magic_off: "magic", teleport: "magic",
+    feed_fav: "feeding", feed_ok: "feeding", milestone: "compliment",
+    personality_change: "settings", lang_change: "settings", sleepy: "random"
+  };
+  function formatPetName(str) {
+    const nm = (cfg.petName && cfg.petName.trim()) ? cfg.petName.trim() : "My Slime";
+    return String(str || "").replace(/\bHener\b/g, nm);
+  }
+  function pickLine(key, forceCat = null) {
     const eff = getEffectivePersonality();
+    const cat = forceCat || KEY_TO_CAT[key] || "random";
+    // Check user's Custom Dialogue Library first (strict language + personality + category match!)
+    if (Array.isArray(cfg.customEntries) && cfg.customEntries.length) {
+      const matches = cfg.customEntries.filter(e =>
+        e.enabled !== false &&
+        (e.lang === cfg.lang || e.lang === "other") &&
+        Array.isArray(e.personalities) && e.personalities.includes(eff) &&
+        (e.category === cat || e.category === "random" || e.category === "custom")
+      );
+      if (matches.length && Math.random() < 0.42) {
+        return formatPetName(matches[Math.floor(Math.random() * matches.length)].text);
+      }
+    }
     const langBank = DIALOGUE[cfg.lang] || DIALOGUE.en;
     const persBank = (cfg.teaseMode ? (langBank[eff] || langBank.good) : langBank.good);
     const fallbackBank = DIALOGUE.en[eff] || DIALOGUE.en.good;
     const arr = persBank[key] || fallbackBank[key] || langBank.good[key] || DIALOGUE.en.good.hello;
-    if (key === "hello" && cfg.customPhrases.length && Math.random() < 0.35) {
-      return cfg.customPhrases[Math.floor(Math.random() * cfg.customPhrases.length)];
-    }
-    if (arr.length === 1) return arr[0];
+    if (arr.length === 1) return formatPetName(arr[0]);
     let choice = arr[Math.floor(Math.random() * arr.length)];
     if (choice === state.lastLine) choice = arr[(arr.indexOf(choice) + 1) % arr.length];
     state.lastLine = choice;
-    return choice;
+    return formatPetName(choice);
   }
 
   function say(text, dur = 3100, force = false) {
@@ -12409,7 +12884,7 @@
     const eff = getEffectivePersonality();
     const iconMap = { good: "💧", bad: "😏", evil: "😈", adaptive: "🌊" };
     if (bubbleIcon) bubbleIcon.textContent = iconMap[eff] || "💧";
-    if (bubbleText) bubbleText.textContent = text;
+    if (bubbleText) bubbleText.textContent = formatPetName(text);
     bubbleEl.classList.remove("p-good","p-bad","p-evil","p-adaptive");
     bubbleEl.classList.add("p-" + eff, "visible");
     state.bubbleUntil = now + dur;
@@ -12438,7 +12913,14 @@
     const pCap = eff.charAt(0).toUpperCase() + eff.slice(1);
     const fCap = state.fsmState.charAt(0).toUpperCase() + state.fsmState.slice(1);
     if (sqmMoodLbl) sqmMoodLbl.textContent = `${pCap} · ${fCap} · ${m ? m.label : state.morph}`;
-    if (dockLbl) dockLbl.textContent = cfg.enabled ? "Hener" : "Off";
+    const nm = (cfg.petName && cfg.petName.trim()) ? cfg.petName.trim() : "My Slime";
+    if (dockLbl) dockLbl.textContent = cfg.enabled ? nm : "Off";
+    const sqmT = document.getElementById("sqmPetNameTitle");
+    if (sqmT) sqmT.textContent = `${nm} · Water Companion`;
+    const accT = document.getElementById("accSlimeTitle");
+    if (accT) accT.textContent = `${nm} · Liquid Companion`;
+    const nmLbl = document.getElementById("slimeCurNameLbl");
+    if (nmLbl) nmLbl.textContent = nm;
     if (dockBtn) dockBtn.classList.toggle("off", !cfg.enabled);
     document.querySelectorAll("[data-morph]").forEach(btn => btn.classList.toggle("active", btn.dataset.morph === state.morph));
     document.querySelectorAll("[data-wmagic]").forEach(btn => {
@@ -12713,6 +13195,11 @@
         const taper = Math.max(0.08, 1 - (ny + 0.15) * 0.92);
         x = nx * taper + Math.pow(Math.max(0, ny), 2) * 0.35; y = ny * 1.38 - 0.05; z = nz * taper;
       }
+    }
+    if (form === "golden" || form === "galaxy" || form === "celestial" || form === "shadow") {
+      const p = 1 + 0.08 * Math.sin(nx * 6) * Math.cos(ny * 6); x = nx * 1.12 * p; y = ny * 1.12 * p; z = nz * 1.02;
+    } else if (form === "crystal_rare") {
+      const s = 1.25 / (Math.abs(nx) + Math.abs(ny) * 0.78 + Math.abs(nz) + 0.14); x = nx * s * 0.94; y = ny * s * 1.32; z = nz * s * 0.85;
     }
     out[0] = x; out[1] = y; out[2] = z;
   }
@@ -13283,10 +13770,12 @@
   }
 
   function roamAnywhere(silent = false) {
-    state.tx = 46 + Math.random() * (vw - 92);
-    state.ty = 72 + Math.random() * (vh - 148);
+    const padX = cfg.moveArea === "small" ? vw * 0.28 : (cfg.moveArea === "normal" ? vw * 0.14 : 46);
+    const padY = cfg.moveArea === "small" ? vh * 0.26 : (cfg.moveArea === "normal" ? vh * 0.16 : 74);
+    state.tx = padX + Math.random() * Math.max(80, vw - padX * 2);
+    state.ty = padY + Math.random() * Math.max(80, vh - padY * 2 - 20);
     state.squashVel += 0.16;
-    if (!silent) SFX.play("splash");
+    if (!silent) SFX.play("jump");
   }
 
   function teleportTo(nx, ny, msg) {
@@ -13373,29 +13862,97 @@
       });
     }
 
-    // 10 Water-themed foods
-    const fg = document.getElementById("sqmFeedGrid");
-    if (fg) {
+  consumeFoodFn = function(f, fx, fy) {
+      const inv = cfg.foodInv[f.id] || 0;
+      if (inv <= 0) { say("Out of " + f.label + "! Tap Refill Foods.", 2000, true); return; }
+      cfg.foodInv[f.id] = inv - 1;
+      cfg.foodCounts[f.id] = (cfg.foodCounts[f.id] || 0) + 1;
+      saveCfg(); renderFoodGrid();
+      const eff = getEffectivePersonality();
+      const isFav = f.pers.includes(eff);
+      SFX.play("nom");
+      state.eatBounceUntil = performance.now() + 950;
+      state.mouthOpenUntil = performance.now() + 650;
+      state.squashVel += 0.38;
+      state.foodTempColor = f.color;
+      state.foodTempColorUntil = performance.now() + 4200;
+      addBond(isFav ? 5 : 3, { aff: isFav ? 3 : 1, trust: 1 });
+      grantMilestone("first_feed", "First snack shared!");
+      setFsm(f.mood || "affectionate", 3400);
+      spawnVfx(fx, fy, isFav ? "heart" : "bubble", isFav ? 7 : 10, f.color);
+      spawnRing(fx, fy, f.color);
+      say(`${f.em} ${pickLine(isFav ? "feed_fav" : "feed_ok", "feeding")}`, 2600, true);
+    }
+
+    function dropFoodInWorld(f, dx, dy) {
+      if ((cfg.foodInv[f.id] || 0) <= 0) { say("Out of " + f.label + "!", 1800, true); return; }
+      const x = Math.max(40, Math.min(vw - 40, dx));
+      const y = Math.max(76, Math.min(vh - 96, dy));
+      const el = document.createElement("div");
+      el.className = "slime-dropped-food";
+      el.textContent = f.em;
+      el.style.left = x + "px"; el.style.top = y + "px";
+      document.body.appendChild(el);
+      state.droppedFoods.push({ food: f, x, y, el, droppedAt: performance.now() });
+      spawnRing(x, y, f.color);
+      SFX.play("drop");
+      setFsm("curious", 2600);
+    }
+
+    function renderFoodGrid() {
+      const fg = document.getElementById("sqmFeedGrid");
+      if (!fg) return;
       fg.innerHTML = "";
       FOODS.forEach(f => {
-        const b = document.createElement("button"); b.type = "button"; b.className = "sqm-chip";
-        b.innerHTML = `<span class="em">${f.em}</span><span>${f.label}</span>`;
-        b.addEventListener("click", () => {
-          if (!cfg.feedEnabled) { say("Feeding is turned off in Settings.", 2000, true); return; }
-          SFX.unlock(); SFX.play("nom");
-          const eff = getEffectivePersonality();
-          const isFav = f.pers.includes(eff);
-          state.eatBounceUntil = performance.now() + 900; state.squashVel += 0.36;
-          cfg.foodCounts[f.id] = (cfg.foodCounts[f.id] || 0) + 1;
-          addBond(isFav ? 5 : 3, { aff: isFav ? 3 : 1, trust: 1 });
-          grantMilestone("first_feed", "First snack shared!");
-          setFsm(f.mood || "affectionate", 3200);
-          spawnVfx(state.x, state.y - 10, isFav ? "heart" : "drop", isFav ? 6 : 8, f.color);
-          say(`${f.em} ${pickLine(isFav ? "feed_fav" : "feed_ok")}`, 2600, true);
+        const qty = cfg.foodInv[f.id] || 0;
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "sqm-chip sqm-food-chip";
+        b.innerHTML = `<span class="sqm-food-qty">${qty}</span><span class="em">${f.em}</span><span>${f.label}</span>`;
+        if (qty <= 0) b.style.opacity = "0.42";
+
+        let draggingFood = false, moved = false, startX = 0, startY = 0, ghost = null;
+        b.addEventListener("pointerdown", (e) => {
+          if (!cfg.feedEnabled || qty <= 0) return;
+          SFX.unlock();
+          draggingFood = true; moved = false; startX = e.clientX; startY = e.clientY;
+          try { b.setPointerCapture(e.pointerId); } catch (_) {}
         });
+        b.addEventListener("pointermove", (e) => {
+          if (!draggingFood) return;
+          if (!moved && Math.hypot(e.clientX - startX, e.clientY - startY) > 10) {
+            moved = true;
+            ghost = document.createElement("div");
+            ghost.className = "slime-food-ghost"; ghost.textContent = f.em;
+            document.body.appendChild(ghost);
+          }
+          if (ghost) { ghost.style.left = e.clientX + "px"; ghost.style.top = e.clientY + "px"; }
+        });
+        const finishFood = (e) => {
+          if (!draggingFood) return;
+          draggingFood = false;
+          if (ghost) { ghost.remove(); ghost = null; }
+          if (moved && e && typeof e.clientX === "number") {
+            const mr = quickMenu.getBoundingClientRect();
+            const outsideMenu = e.clientX < mr.left || e.clientX > mr.right || e.clientY < mr.top || e.clientY > mr.bottom;
+            if (outsideMenu) {
+              dropFoodInWorld(f, e.clientX, e.clientY);
+              quickMenu.classList.remove("open");
+            }
+          } else if (!moved && cfg.feedEnabled) {
+            if (consumeFoodFn) consumeFoodFn(f, state.x, state.y - 8);
+          }
+        };
+        b.addEventListener("pointerup", finishFood);
+        b.addEventListener("pointercancel", () => { draggingFood = false; if (ghost) { ghost.remove(); ghost = null; } });
         fg.appendChild(b);
       });
     }
+    renderFoodGrid();
+    const refillBtn = document.getElementById("sqmRefillFoodBtn");
+    if (refillBtn) refillBtn.addEventListener("click", () => {
+      FOODS.forEach(f => { cfg.foodInv[f.id] = Math.min(99, (cfg.foodInv[f.id] || 0) + 5); });
+      saveCfg(); renderFoodGrid(); SFX.play("chime"); say("Snacks refilled!", 1800, true);
+    });
 
     // Swatches
     const sw = document.getElementById("sqmColorSwatches");
@@ -13469,14 +14026,316 @@
       state.sizeSpell = 1; state.currentOn = false; state.tx = vw * 0.5; state.ty = vh * 0.5; setMorph("slime", 0, true); SFX.play("splash");
     });
 
-    // Custom phrases
-    const addPhrase = (inpId) => {
-      const inp = document.getElementById(inpId); if (!inp) return;
+    // Quick Menu Rename Pet
+    const sqSaveName = document.getElementById("sqmSaveNameBtn");
+    if (sqSaveName) sqSaveName.addEventListener("click", () => {
+      const inp = document.getElementById("sqmNameInput"); if (!inp) return;
       const v = inp.value.trim(); if (!v) return;
-      cfg.customPhrases.push(v); cfg.customPhrases = cfg.customPhrases.slice(-16);
-      inp.value = ""; saveCfg(); say(v, 3000, true);
+      cfg.petName = v.slice(0, 24); inp.value = ""; saveCfg(); applyAppearance();
+      SFX.play("chime"); say(`Hi! Call me ${cfg.petName} now!`, 2400, true);
+    });
+
+    // Settings Rename Pet (Save / Cancel / Default)
+    const nmInp = document.getElementById("slimeNameInput");
+    const nmSave = document.getElementById("slimeNameSaveBtn");
+    const nmCancel = document.getElementById("slimeNameCancelBtn");
+    const nmReset = document.getElementById("slimeNameResetBtn");
+    if (nmSave && nmInp) nmSave.addEventListener("click", () => {
+      const v = nmInp.value.trim(); if (!v) return;
+      cfg.petName = v.slice(0, 24); nmInp.value = cfg.petName; saveCfg(); applyAppearance();
+      SFX.play("chime"); say(`My new name is ${cfg.petName}!`, 2600, true);
+    });
+    if (nmCancel && nmInp) nmCancel.addEventListener("click", () => { nmInp.value = cfg.petName || "My Slime"; });
+    if (nmReset && nmInp) nmReset.addEventListener("click", () => {
+      cfg.petName = "My Slime"; nmInp.value = "My Slime"; saveCfg(); applyAppearance();
+      SFX.play("splash"); say("Back to default name: My Slime!", 2200, true);
+    });
+
+    // Quick add phrase also saves into Custom Dialogue Library
+    document.getElementById("sqmAddLineBtn").addEventListener("click", () => {
+      const inp = document.getElementById("sqmCustomLineInput"); if (!inp) return;
+      const v = inp.value.trim(); if (!v) return;
+      cfg.customEntries.push({
+        id: "cdl_" + Date.now() + "_" + Math.floor(Math.random() * 999),
+        text: v, lang: cfg.lang, personalities: [getEffectivePersonality(), "adaptive"],
+        category: "random", enabled: true
+      });
+      inp.value = ""; saveCfg(); renderCdl(); say(v, 2800, true);
+    });
+
+    // Full Custom Dialogue Library Manager (Add / Edit / Delete+Confirm / Search / Filter)
+    let cdlEditId = null, cdlConfirmDelId = null;
+    function renderCdl() {
+      const list = document.getElementById("cdlList"); if (!list) return;
+      const q = (document.getElementById("cdlSearchInput")?.value || "").trim().toLowerCase();
+      const fLang = document.getElementById("cdlFilterLang")?.value || "all";
+      const fPers = document.getElementById("cdlFilterPers")?.value || "all";
+      list.innerHTML = "";
+      const items = (cfg.customEntries || []).filter(e => {
+        if (q && !e.text.toLowerCase().includes(q)) return false;
+        if (fLang !== "all" && e.lang !== fLang) return false;
+        if (fPers !== "all" && !(e.personalities || []).includes(fPers)) return false;
+        return true;
+      });
+      if (!items.length) {
+        list.innerHTML = '<div style="font-size:10px;opacity:.65;padding:6px;">No matching custom phrases yet.</div>';
+        return;
+      }
+      items.forEach(entry => {
+        const card = document.createElement("div");
+        card.className = "cdl-item" + (entry.enabled === false ? " disabled" : "");
+        const pStr = (entry.personalities || []).join(", ");
+        card.innerHTML = `
+          <div class="cdl-item-top">
+            <div class="cdl-item-txt">${entry.text.replace(/</g,"&lt;")}</div>
+          </div>
+          <div class="cdl-item-meta">${entry.lang.toUpperCase()} · ${entry.category} · ${pStr || "all"} · ${entry.enabled === false ? "Disabled" : "On"}</div>
+          <div class="cdl-item-acts">
+            <button type="button" class="cdl-btn" data-cdl-toggle="${entry.id}">${entry.enabled === false ? "Enable" : "Disable"}</button>
+            <button type="button" class="cdl-btn" data-cdl-edit="${entry.id}">Edit</button>
+            <button type="button" class="cdl-btn danger" data-cdl-del="${entry.id}">Delete</button>
+          </div>
+        `;
+        if (cdlConfirmDelId === entry.id) {
+          const cf = document.createElement("div"); cf.className = "cdl-confirm";
+          cf.innerHTML = `<span>Delete this phrase?</span><div style="display:flex;gap:4px;"><button type="button" class="cdl-btn" data-cdl-no="${entry.id}">Cancel</button><button type="button" class="cdl-btn danger" data-cdl-yes="${entry.id}">Confirm</button></div>`;
+          card.appendChild(cf);
+        }
+        list.appendChild(card);
+      });
+      list.querySelectorAll("[data-cdl-toggle]").forEach(b => b.addEventListener("click", () => {
+        const e = cfg.customEntries.find(x => x.id === b.dataset.cdlToggle);
+        if (e) { e.enabled = e.enabled === false; saveCfg(); renderCdl(); }
+      }));
+      list.querySelectorAll("[data-cdl-edit]").forEach(b => b.addEventListener("click", () => {
+        const e = cfg.customEntries.find(x => x.id === b.dataset.cdlEdit); if (!e) return;
+        cdlEditId = e.id;
+        document.getElementById("cdlPhraseInput").value = e.text;
+        document.getElementById("cdlLangSelect").value = e.lang;
+        document.getElementById("cdlCatSelect").value = e.category;
+        document.querySelectorAll("#cdlPersChecks input").forEach(ch => { ch.checked = (e.personalities || []).includes(ch.value); });
+        document.getElementById("cdlSaveBtn").textContent = "Save Changes";
+        document.getElementById("cdlCancelEditBtn").style.display = "inline-block";
+      }));
+      list.querySelectorAll("[data-cdl-del]").forEach(b => b.addEventListener("click", () => { cdlConfirmDelId = b.dataset.cdlDel; renderCdl(); }));
+      list.querySelectorAll("[data-cdl-no]").forEach(b => b.addEventListener("click", () => { cdlConfirmDelId = null; renderCdl(); }));
+      list.querySelectorAll("[data-cdl-yes]").forEach(b => b.addEventListener("click", () => {
+        cfg.customEntries = cfg.customEntries.filter(x => x.id !== b.dataset.cdlYes);
+        cdlConfirmDelId = null; saveCfg(); renderCdl();
+      }));
+    }
+    const cdlSave = document.getElementById("cdlSaveBtn");
+    const cdlCancel = document.getElementById("cdlCancelEditBtn");
+    if (cdlSave) cdlSave.addEventListener("click", () => {
+      const txt = (document.getElementById("cdlPhraseInput")?.value || "").trim(); if (!txt) return;
+      const lang = document.getElementById("cdlLangSelect").value;
+      const cat = document.getElementById("cdlCatSelect").value;
+      const pers = Array.from(document.querySelectorAll("#cdlPersChecks input:checked")).map(c => c.value);
+      if (!pers.length) pers.push("good", "bad", "evil", "adaptive");
+      if (cdlEditId) {
+        const ex = cfg.customEntries.find(x => x.id === cdlEditId);
+        if (ex) { ex.text = txt; ex.lang = lang; ex.category = cat; ex.personalities = pers; }
+        cdlEditId = null; cdlSave.textContent = "Add Phrase"; if (cdlCancel) cdlCancel.style.display = "none";
+      } else {
+        const dup = cfg.customEntries.some(x => x.text.toLowerCase() === txt.toLowerCase() && x.lang === lang);
+        if (dup) { say("That phrase is already saved!", 1800, true); return; }
+        cfg.customEntries.push({ id: "cdl_" + Date.now() + "_" + Math.floor(Math.random() * 999), text: txt, lang, personalities: pers, category: cat, enabled: true });
+      }
+      document.getElementById("cdlPhraseInput").value = "";
+      saveCfg(); renderCdl(); SFX.play("chime");
+    });
+    if (cdlCancel) cdlCancel.addEventListener("click", () => {
+      cdlEditId = null; cdlSave.textContent = "Add Phrase"; cdlCancel.style.display = "none";
+      document.getElementById("cdlPhraseInput").value = "";
+    });
+    ["cdlSearchInput","cdlFilterLang","cdlFilterPers"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener(id === "cdlSearchInput" ? "input" : "change", renderCdl);
+    });
+    renderCdl();
+
+    // === Expansion UI: Toys, Weather, Sleep, Journals, Traits, 7 Playable Mini-Games ===
+    const smModal = document.getElementById("slimeModal");
+    const smTitle = document.getElementById("smTitle");
+    const smBody  = document.getElementById("smBody");
+    const closeModal = () => {
+      if (state.mgTimer) { clearInterval(state.mgTimer); state.mgTimer = null; }
+      if (smModal) smModal.classList.remove("open");
     };
-    document.getElementById("sqmAddLineBtn").addEventListener("click", () => addPhrase("sqmCustomLineInput"));
+    const smClose = document.getElementById("smCloseBtn");
+    if (smClose) smClose.addEventListener("click", closeModal);
+    if (smModal) smModal.addEventListener("click", (e) => { if (e.target === smModal) closeModal(); });
+
+    // Toys Grid
+    const tg = document.getElementById("sqmToyGrid");
+    if (tg) {
+      tg.innerHTML = "";
+      TOYS.forEach(t => {
+        const b = document.createElement("button"); b.type = "button"; b.className = "sqm-chip";
+        b.innerHTML = `<span class="em">${t.em}</span><span>${t.label}</span>`;
+        b.addEventListener("click", () => {
+          SFX.unlock(); quickMenu.classList.remove("open");
+          const x = 60 + Math.random() * (vw - 120), y = 110 + Math.random() * (vh - 220);
+          const el = document.createElement("div"); el.className = "slime-world-toy"; el.textContent = t.em;
+          el.style.left = x + "px"; el.style.top = y + "px";
+          document.body.appendChild(el);
+          state.worldToys.push({ toy: t, x, y, el });
+          if (!cfg.toysUsed.includes(t.id)) { cfg.toysUsed.push(t.id); if (cfg.toysUsed.length >= 3) unlockSecret("sec_toys3"); }
+          bumpTrait("playfulness", 2); addBond(2, { aff: 1 });
+          logJournal("Played with " + t.label, "Dropped a toy into the room", t.em);
+          saveCfg(); SFX.play("drop"); spawnRing(x, y, "#c4b5fd");
+        });
+        tg.appendChild(b);
+      });
+    }
+    const ctb = document.getElementById("sqmClearToysBtn");
+    if (ctb) ctb.addEventListener("click", () => {
+      state.worldToys.forEach(w => w.el.remove());
+      state.worldToys = []; state.targetToy = null; SFX.play("pop");
+    });
+
+    // Weather Grid
+    const wg = document.getElementById("sqmWeatherGrid");
+    if (wg) {
+      wg.innerHTML = "";
+      WEATHERS.forEach(w => {
+        const b = document.createElement("button"); b.type = "button"; b.className = "sqm-chip"; b.dataset.wth = w.id;
+        b.innerHTML = `<span class="em">${w.em}</span><span>${w.label}</span>`;
+        b.addEventListener("click", () => {
+          cfg.weather = w.id; saveCfg(); applyWeather();
+          document.querySelectorAll("#sqmWeatherGrid [data-wth]").forEach(x => x.classList.toggle("active", x.dataset.wth === w.id));
+          SFX.play("splash");
+        });
+        wg.appendChild(b);
+      });
+    }
+    function applyWeather() {
+      const ov = document.getElementById("slimeEnvOverlay");
+      if (!ov) return;
+      ov.classList.toggle("night", cfg.weather === "night");
+      ov.classList.toggle("sleep-mode", !!cfg.sleeping);
+      document.querySelectorAll("#sqmWeatherGrid [data-wth]").forEach(x => x.classList.toggle("active", x.dataset.wth === cfg.weather));
+    }
+    applyWeather();
+
+    // Sleep / Wake Toggle
+    const slBtn = document.getElementById("sqmSleepBtn");
+    if (slBtn) slBtn.addEventListener("click", () => {
+      cfg.sleeping = !cfg.sleeping; saveCfg(); applyWeather();
+      if (cfg.sleeping) {
+        setFsm("sleepy", 999999);
+        const dr = DREAMS[Math.floor(Math.random() * DREAMS.length)];
+        if (!cfg.discoveredDreams.includes(dr)) cfg.discoveredDreams.push(dr);
+        logJournal("Fell Asleep", "Dreaming of " + dr, "😴");
+        say(`😴 Zzz… dreaming of ${dr}…`, 3400, true);
+      } else {
+        setFsm("happy", 3200); state.squashVel += 0.34;
+        cfg.energy = 100; unlockSecret("sec_dreamer");
+        say("Yawn~ Good morning! Energy restored!", 2600, true);
+      }
+      saveCfg();
+    });
+
+    // Journals Modal (Memories + Secrets + Dreams)
+    const jBtn = document.getElementById("sqmJournalBtn");
+    if (jBtn) jBtn.addEventListener("click", () => {
+      quickMenu.classList.remove("open");
+      smTitle.textContent = "📖 Journals & Discoveries";
+      const mems = (cfg.journal || []).slice(0, 12).map(j => `<div class="mg-list-item"><div>${j.icon} <b>${j.title}</b><small>${j.desc} · ${j.at}</small></div></div>`).join("") || '<div class="mg-list-item">No memories yet — play, feed, or draw cards!</div>';
+      const secs = SECRETS.map(s => {
+        const done = (cfg.secrets || []).includes(s.id);
+        return `<div class="mg-list-item"><div>${done ? "🏆" : "🔒"} <b>${done ? s.title : "Hidden Secret"}</b><small>${done ? s.desc : "Keep exploring to unlock!"}</small></div><span>${done ? s.reward : "???"}</span></div>`;
+      }).join("");
+      const drs = (cfg.discoveredDreams || []).map(d => `<div class="mg-list-item"><div>💭 ${d}</div></div>`).join("") || '<div class="mg-list-item">Put your slime to sleep to discover dreams!</div>';
+      smBody.innerHTML = `<div class="sqm-cat-lbl">Secrets (${(cfg.secrets||[]).length}/${SECRETS.length})</div>${secs}<div class="sqm-cat-lbl">Memory Journal</div>${mems}<div class="sqm-cat-lbl">Dream Log</div>${drs}`;
+      smModal.classList.add("open");
+    });
+
+    // Traits Evolution Modal
+    const evoBtn = document.getElementById("sqmEvoBtn");
+    if (evoBtn) evoBtn.addEventListener("click", () => {
+      quickMenu.classList.remove("open");
+      smTitle.textContent = "🧬 Personality Traits";
+      const tr = cfg.traits || {};
+      const rows = Object.entries(tr).map(([k, v]) => `<div class="trait-row"><span>${k}</span><div class="trait-bar"><i style="width:${v}%"></i></div><b>${v}</b></div>`).join("");
+      smBody.innerHTML = `<div style="font-size:11px;margin-bottom:8px;color:#bae6fd;">Relationship Tier: <b>${getRelTier(cfg.bondXp || 0)}</b> · Coins: <b>🪙 ${cfg.coins || 0}</b></div>${rows}`;
+      smModal.classList.add("open");
+    });
+
+    // Playable Mini-Game Engine (7 Games!)
+    function finishMiniGame(gid, score) {
+      if (state.mgTimer) { clearInterval(state.mgTimer); state.mgTimer = null; }
+      cfg.gamesPlayed = (cfg.gamesPlayed || 0) + 1;
+      const prev = cfg.bestScores[gid] || 0;
+      if (score > prev) cfg.bestScores[gid] = score;
+      const reward = Math.max(5, Math.min(40, score * 2 + 5));
+      cfg.coins = (cfg.coins || 0) + reward;
+      addBond(Math.min(12, Math.max(3, score)), { aff: 2, cur: 1 });
+      bumpTrait("playfulness", 3); bumpTrait("confidence", 2);
+      logJournal("Mini-Game: " + gid, `Scored ${score} (+${reward} coins)`, "🎮");
+      if (cfg.gamesPlayed >= 3) unlockSecret("sec_games3");
+      saveCfg(); updateBondUI(); SFX.play("chime");
+      smBody.innerHTML = `<div style="text-align:center;padding:24px 8px;"><div style="font-size:40px;">🎉</div><div style="font-size:17px;font-weight:800;margin:6px 0;">Score: ${score}</div><div style="font-size:12px;color:#bae6fd;">Best: ${cfg.bestScores[gid]} · Earned +${reward} 🪙</div><button type="button" class="cdl-btn primary" style="margin-top:14px;padding:8px 18px;font-size:12px;" id="mgBackBtn">Done</button></div>`;
+      const bb = document.getElementById("mgBackBtn"); if (bb) bb.addEventListener("click", closeModal);
+    }
+
+    function launchMiniGame(gid) {
+      quickMenu.classList.remove("open");
+      if (state.mgTimer) { clearInterval(state.mgTimer); state.mgTimer = null; }
+      let score = 0, timeLeft = 15;
+      const titles = { stars: "⭐ Catch the Falling Stars", bubbles: "🫧 Bubble Popping", memory: "🃏 Memory Matching", react: "⚡ Reaction Challenge", light: "✨ Follow the Light", hoop: "🏀 Slime Basketball", hide: "👀 Hide & Seek" };
+      smTitle.textContent = titles[gid] || "Mini-Game";
+      smBody.innerHTML = `<div class="mg-hud"><span id="mgScore">Score: 0</span><span id="mgTime">Time: ${timeLeft}s</span></div><div class="mg-arena" id="mgArena"></div>`;
+      smModal.classList.add("open");
+      const arena = document.getElementById("mgArena");
+      const upd = () => { const s = document.getElementById("mgScore"), t = document.getElementById("mgTime"); if (s) s.textContent = `Score: ${score}`; if (t) t.textContent = `Time: ${timeLeft}s`; };
+
+      if (gid === "memory") {
+        const icons = ["💧","🫧","🐟","🐙","⭐","🌙","💧","🫧","🐟","🐙","⭐","🌙"].sort(() => Math.random() - 0.5);
+        arena.innerHTML = `<div class="mg-mem-grid">${icons.map((ic, i) => `<button type="button" class="mg-mem-card" data-mi="${i}" data-ic="${ic}">?</button>`).join("")}</div>`;
+        let open = [], matched = 0;
+        arena.querySelectorAll(".mg-mem-card").forEach(btn => btn.addEventListener("click", () => {
+          if (open.length >= 2 || btn.classList.contains("open") || btn.classList.contains("matched")) return;
+          btn.classList.add("open"); btn.textContent = btn.dataset.ic; open.push(btn); SFX.play("poke");
+          if (open.length === 2) {
+            if (open[0].dataset.ic === open[1].dataset.ic) {
+              open.forEach(x => x.classList.add("matched")); open = []; matched++; score += 2; upd();
+              if (matched >= 6) finishMiniGame(gid, score + timeLeft);
+            } else {
+              const pair = [...open]; setTimeout(() => { pair.forEach(x => { x.classList.remove("open"); x.textContent = "?"; }); open = []; }, 450);
+            }
+          }
+        }));
+        timeLeft = 30; upd();
+      } else {
+        const spawnIcon = gid === "stars" ? "⭐" : (gid === "bubbles" ? "🫧" : (gid === "light" ? "✨" : (gid === "hoop" ? "🏀" : (gid === "hide" ? "💧" : "⚡"))));
+        const spawn = () => {
+          if (!arena) return;
+          const b = document.createElement("button"); b.type = "button"; b.className = "mg-target"; b.textContent = spawnIcon;
+          b.style.left = (15 + Math.random() * 70) + "%"; b.style.top = (18 + Math.random() * 64) + "%";
+          b.addEventListener("click", () => {
+            score++; upd(); SFX.play("poke"); b.remove();
+            if (gid !== "stars" && gid !== "bubbles") spawn();
+          });
+          arena.appendChild(b);
+          setTimeout(() => b.remove(), gid === "react" ? 950 : 1800);
+        };
+        spawn();
+        if (gid === "stars" || gid === "bubbles") {
+          const sp = setInterval(() => { if (!smModal.classList.contains("open")) { clearInterval(sp); return; } spawn(); }, 650);
+        }
+      }
+      state.mgTimer = setInterval(() => {
+        timeLeft--; upd();
+        if (timeLeft <= 0) finishMiniGame(gid, score);
+      }, 1000);
+    }
+    document.querySelectorAll("[data-mg]").forEach(b => b.addEventListener("click", () => launchMiniGame(b.dataset.mg)));
+
+    // Trigger rainbow secret when Auto Rainbow turned ON
+    const arSw = document.getElementById("slimeSetAutoRainbow");
+    if (arSw) arSw.addEventListener("click", () => { if (cfg.autoRainbow) unlockSecret("sec_rainbow"); });
+
     document.getElementById("sqmPreviewPhraseBtn").addEventListener("click", () => say(pickLine("hello"), 2800, true));
     document.getElementById("sqmOpenSetBtn").addEventListener("click", () => {
       quickMenu.classList.remove("open");
@@ -13520,7 +14379,14 @@
       ["slimeSetTouch", "touchEnabled"],
       ["slimeSetMorph", "morphEnabled"],
       ["slimeSetMagic", "magicEnabled"],
-      ["slimeSetLowFx", "lowFx"]
+      ["slimeSetLowFx", "lowFx"],
+      ["slimeSetAutoRainbow", "autoRainbow"],
+      ["slimeSetContMove", "continuousMove"],
+      ["slimeSetSfxTap", "sfxTap"],
+      ["slimeSetSfxDrag", "sfxDrag"],
+      ["slimeSetSfxPet", "sfxPet"],
+      ["slimeSetSfxEat", "sfxEat"],
+      ["slimeSetSfxMagic", "sfxMagic"]
     ];
     togglePairs.forEach(([id, key]) => {
       const el = document.getElementById(id);
@@ -13571,6 +14437,19 @@
         cg.appendChild(b);
       });
     }
+
+    const buildPillGroup = (elId, key, opts) => {
+      const el = document.getElementById(elId); if (!el) return;
+      el.innerHTML = "";
+      opts.forEach(([id, lbl]) => {
+        const b = document.createElement("button"); b.type = "button"; b.className = "opt-pill"; b.dataset[key] = id; b.textContent = lbl;
+        b.addEventListener("click", () => { cfg[key] = id; saveCfg(); updateSettingsUI(); });
+        el.appendChild(b);
+      });
+    };
+    buildPillGroup("slimeMoveSpeedGrid", "moveSpeed", [["slow","Slow"],["normal","Normal"],["fast","Fast"]]);
+    buildPillGroup("slimeMoveFreqGrid", "moveFreq", [["low","Low"],["normal","Normal"],["high","High"]]);
+    buildPillGroup("slimeMoveAreaGrid", "moveArea", [["small","Small"],["normal","Normal"],["wide","Wide"]]);
 
     // Activity freq grid
     const frg = document.getElementById("slimeFreqGrid");
@@ -13639,7 +14518,6 @@
       });
     }
 
-    document.getElementById("slimeSetAddPhraseBtn").addEventListener("click", () => addPhrase("slimeSetPhraseInput"));
     document.getElementById("slimeSetPreviewBtn").addEventListener("click", () => say(pickLine("hello"), 2800, true));
     document.getElementById("slimeSetResetBtn").addEventListener("click", () => {
       cfg = cloneDefaults(); saveCfg();
@@ -13656,7 +14534,10 @@
       ["slimeSetBubble","bubbleEnabled"],["slimeSetVoice","voiceEnabled"],["slimeSetTease","teaseMode"],
       ["slimeSetSfx","sfxEnabled"],["slimeSetPet","petEnabled"],["slimeSetDrag","dragEnabled"],
       ["slimeSetFeed","feedEnabled"],["slimeSetTouch","touchEnabled"],["slimeSetMorph","morphEnabled"],
-      ["slimeSetMagic","magicEnabled"],["slimeSetLowFx","lowFx"]
+      ["slimeSetMagic","magicEnabled"],["slimeSetLowFx","lowFx"],
+      ["slimeSetAutoRainbow","autoRainbow"],["slimeSetContMove","continuousMove"],
+      ["slimeSetSfxTap","sfxTap"],["slimeSetSfxDrag","sfxDrag"],
+      ["slimeSetSfxPet","sfxPet"],["slimeSetSfxEat","sfxEat"],["slimeSetSfxMagic","sfxMagic"]
     ].forEach(([id, k]) => { const el = document.getElementById(id); if (el) el.classList.toggle("on", !!cfg[k]); });
 
     const ranges = [
@@ -13675,6 +14556,10 @@
     document.querySelectorAll("#slimeFreqGrid [data-sfreq]").forEach(b => b.classList.toggle("is-active", b.dataset.sfreq === cfg.freq));
     document.querySelectorAll("#slimeSpeechFreqGrid [data-ssfreq]").forEach(b => b.classList.toggle("is-active", b.dataset.ssfreq === cfg.speechFreq));
     document.querySelectorAll("#slimeLangGrid [data-slang]").forEach(b => b.classList.toggle("is-active", b.dataset.slang === cfg.lang));
+    document.querySelectorAll("#slimeMoveSpeedGrid [data-move-speed]").forEach(b => b.classList.toggle("is-active", b.dataset.moveSpeed === cfg.moveSpeed));
+    document.querySelectorAll("#slimeMoveFreqGrid [data-move-freq]").forEach(b => b.classList.toggle("is-active", b.dataset.moveFreq === cfg.moveFreq));
+    document.querySelectorAll("#slimeMoveAreaGrid [data-move-area]").forEach(b => b.classList.toggle("is-active", b.dataset.moveArea === cfg.moveArea));
+    const nmEl = document.getElementById("slimeNameInput"); if (nmEl && document.activeElement !== nmEl) nmEl.value = cfg.petName || "My Slime";
     document.querySelectorAll("#slimeAllowedMagicGrid [data-allow-magic]").forEach(b => b.classList.toggle("is-active", cfg.allowedMagic.includes(b.dataset.allowMagic)));
     document.querySelectorAll("#sqmLangBtns [data-slang]").forEach(b => {
       b.style.borderColor = b.dataset.slang === cfg.lang ? "rgba(125,235,255,0.85)" : "rgba(255,255,255,0.16)";
@@ -13734,6 +14619,7 @@
       state.vx = (nx - state.x) * 0.48; state.vy = (ny - state.y) * 0.48;
       state.stretchX = 1 + Math.min(0.28, Math.abs(state.vx) * 0.015);
       state.stretchY = 1 + Math.min(0.28, Math.abs(state.vy) * 0.015);
+      if (performance.now() - state.lastDragSfxAt > 240) { state.lastDragSfxAt = performance.now(); SFX.play("drag"); }
       state.x = state.tx = Math.max(42, Math.min(vw - 42, nx));
       state.y = state.ty = Math.max(66, Math.min(vh - 82, ny));
       setFsm("surprised", 850);
@@ -13755,7 +14641,7 @@
         setFsm(eff === "good" ? "playful" : "grumpy", 2800);
         addBond(1, { mis: 2 });
         state.squashVel += 0.46; SFX.play(eff === "evil" ? "evil_laugh" : "boing");
-        say(pickLine("rapid_tap"), 2400, true);
+        unlockSecret("sec_tap10"); say(pickLine("rapid_tap"), 2400, true);
       } else if (now - state.lastTapAt < 320) {
         state.spinVel = 0.28; addBond(2, { cur: 1 }); setFsm("excited", 2600);
         if (cfg.morphEnabled) {
@@ -13764,7 +14650,7 @@
         } else if (isMagicOn("aqua_ribbon_dance")) castWaterMagic("aqua_ribbon_dance", true);
       } else {
         state.squashVel += 0.36; setFsm(holdMs > 300 ? "affectionate" : "playful", 2200);
-        addBond(1, { aff: 1 }); spawnVfx(state.x, state.y, "drop", 8); SFX.play("splash");
+        addBond(1, { aff: 1 }); spawnVfx(state.x, state.y, "drop", 8); SFX.play(holdMs > 280 ? "squish" : "tap");
         if (Math.random() < 0.72) say(pickLine(Math.random() < 0.5 ? "poke" : "hello"), 2200);
       }
       state.lastTapAt = now;
@@ -13793,7 +14679,7 @@
     if (state.petHeat > 22) {
       state.petHeat = 0; state.blushBoost = 1;
       setFsm("affectionate", 2800); state.squashVel += 0.2; addBond(2, { aff: 3, trust: 2 });
-      spawnVfx(state.x, state.y - 18, "heart", 4, "#ff85c0"); SFX.play("splash"); say(pickLine("pet"), 2300, true);
+      spawnVfx(state.x, state.y - 18, "heart", 4, "#ff85c0"); SFX.play("pet"); say(pickLine("pet"), 2300, true);
     }
   });
 
@@ -13874,6 +14760,123 @@
         say(pickLine("welcome_back"), 3200, true);
       }
     });
+    // Additional navigation awareness (Favorites, History, Home/Cards)
+    document.addEventListener("click", (e) => {
+      if (!cfg.enabled || !cfg.envReact) return;
+      const t = e.target; if (!t || !t.closest) return;
+      if (t.closest("#navFav")) {
+        setFsm("curious", 2600); say("Checking your saved favorites!", 2200);
+      } else if (t.closest("#navHist")) {
+        setFsm("curious", 2600); say("Ooh, peeking at past readings!", 2200);
+      } else if (t.closest("#cardFavBtn") || t.closest("#gpFavBtn")) {
+        spawnVfx(state.x, state.y, "heart", 5, "#fde047"); spawnRing(state.x, state.y, "#ffd166");
+        setFsm("excited", 2600); say(pickLine("fav_saved", "favorites"), 2300);
+      } else if (t.closest("#clearHistBtn")) {
+        setFsm("surprised", 2600); say("Clearing history? Fresh slate!", 2200);
+      } else if (t.closest("#cardModeToggle")) {
+        setFsm("curious", 2400); spawnRing(state.x, state.y, "#a78bfa");
+        say("Switched card reading mode!", 2000);
+      }
+    }, true);
+
+    // Deep 2-Card Reading hooks (#tcSlot0, #tcSlot1, #tcStepPill, #tcAlignedBadge, #tcRevealBtn, #cpVerdict)
+    document.addEventListener("click", (e) => {
+      if (!cfg.enabled || !cfg.envReact) return;
+      const t = e.target; if (!t || !t.closest) return;
+      if (t.closest("#tcSlot0")) {
+        const r = document.getElementById("tcSlot0").getBoundingClientRect();
+        if (r.width > 0) { state.tx = Math.min(vw - 54, r.left + r.width * 0.5); state.ty = Math.max(82, r.top - 12); }
+        setFsm("curious", 2600); say("Watching Card 1!", 1800);
+      } else if (t.closest("#tcSlot1")) {
+        const r = document.getElementById("tcSlot1").getBoundingClientRect();
+        if (r.width > 0) { state.tx = Math.min(vw - 54, r.left + r.width * 0.5); state.ty = Math.max(82, r.top - 12); }
+        setFsm("curious", 2600); say("Oooh, checking Card 2!", 1800);
+      } else if (t.closest("#tcRevealBtn")) {
+        setTimeout(() => reactToTwoCards(), 420);
+      } else if (t.closest("#tcResetBtn")) {
+        setFsm("playful", 2200); say("Fresh 2-card draw!", 1800);
+      }
+    }, true);
+
+    function reactToTwoCards() {
+      const s0 = document.getElementById("tcSlot0"), s1 = document.getElementById("tcSlot1");
+      const badge = document.getElementById("tcAlignedBadge");
+      const aligned = badge && badge.offsetParent !== null && (badge.textContent || "").toUpperCase().includes("ALIGNED");
+      const r0 = s0 ? s0.getBoundingClientRect() : null;
+      const r1 = s1 ? s1.getBoundingClientRect() : null;
+      if (r0 && r1 && r0.width > 0 && r1.width > 0) {
+        state.dualArcUntil = performance.now() + 3400;
+        state.dualArcX1 = r0.left + r0.width * 0.5; state.dualArcY1 = r0.top + r0.height * 0.5;
+        state.dualArcX2 = r1.left + r1.width * 0.5; state.dualArcY2 = r1.top + r1.height * 0.5;
+        state.tx = (state.dualArcX1 + state.dualArcX2) * 0.5;
+        state.ty = Math.max(88, Math.min(state.dualArcY1, state.dualArcY2) - 24);
+      } else {
+        state.dualArcUntil = performance.now() + 3000;
+        state.dualArcX1 = vw * 0.28; state.dualArcY1 = vh * 0.44;
+        state.dualArcX2 = vw * 0.72; state.dualArcY2 = vh * 0.44;
+      }
+      const txt0 = (s0 ? s0.textContent : "").toUpperCase();
+      const txt1 = (s1 ? s1.textContent : "").toUpperCase();
+      const yes0 = /\b(YES|OO|WEN)\b/.test(txt0), no0 = /\b(NO|HINDI|SAAN)\b/.test(txt0);
+      const yes1 = /\b(YES|OO|WEN)\b/.test(txt1), no1 = /\b(NO|HINDI|SAAN)\b/.test(txt1);
+      logJournal("Two-Card Reading", aligned ? "Fate Aligned!" : "Analyzed both cards together", "🃏");
+      bumpTrait("curiosity", 2);
+      if (aligned) {
+        unlockSecret("sec_aligned");
+        setFsm("excited", 3800); state.squashVel += 0.44;
+        spawnVfx(state.x, state.y, "rainbow", 18); spawnRing(state.x, state.y, "#fde047");
+        say("FATE ALIGNED! Both cards match!", 3200, true);
+      } else if (no0 && no1) {
+        setMorph("puddle", 4500, true);
+        triggerLaugh("Double NO?! Even the universe double-roasted you! Haha!");
+      } else if (yes0 && yes1) {
+        setFsm("excited", 3800); setMorph("star", 4200, true);
+        spawnVfx(state.x, state.y, "rainbow", 16);
+        say("Double YES! Big splash party!", 3000, true);
+      } else if ((yes0 && no1) || (no0 && yes1)) {
+        setFsm("confused", 3600); state.spinVel = 0.2;
+        say("Mixed signals! Card 1 and Card 2 are arguing!", 3200, true);
+      } else {
+        setFsm("curious", 3200);
+        say("Interesting pair of cards! Watching both closely!", 2800, true);
+      }
+    }
+
+    // Real MutationObserver hooks on #cpVerdict (Dual-Card) & #gpVerdict (Magic Ball)
+    let lastCp = "", lastGp = "";
+    const obs = new MutationObserver(() => {
+      if (!cfg.enabled || !cfg.envReact) return;
+      const cpEl = document.getElementById("cpVerdict");
+      if (cpEl) {
+        const txt = (cpEl.textContent || "").trim();
+        if (txt && txt !== lastCp) {
+          lastCp = txt;
+          // Distinct Dual-Card water-current arc connecting both sides!
+          reactToTwoCards();
+        }
+      }
+      const gpEl = document.getElementById("gpVerdict");
+      if (gpEl) {
+        const txt = (gpEl.textContent || "").trim();
+        if (txt && txt !== lastGp) {
+          lastGp = txt;
+          visitCrystalBall();
+          const up = txt.toUpperCase();
+          if (up.includes("NO") || up.includes("HINDI") || up.includes("SAAN")) {
+            triggerLaugh(pickLine("no_laugh", "ball"));
+          } else if (up.includes("YES") || up.includes("OO") || up.includes("WEN")) {
+            state.squashVel += 0.42; setFsm("excited", 3200);
+            spawnVfx(state.x, state.y, "bubble", 10, "#9ef6ff");
+            say(pickLine("yes", "ball"), 2600, true);
+          } else {
+            setFsm("curious", 3000); spawnRing(state.x, state.y, "#c4b5fd");
+            say(pickLine("crystal_tease", "ball"), 2500, true);
+          }
+        }
+      }
+    });
+    obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+
     window.addEventListener("orientationchange", () => setTimeout(() => { resize(); roamAnywhere(true); }, 240));
     let lastScrollY = window.scrollY || 0;
     window.addEventListener("scroll", () => {
@@ -13898,8 +14901,10 @@
     if (now < state.nextAutoAt) return;
     if (now < state.gameUntil) { state.nextAutoAt = now + 1050; roamAnywhere(true); return; }
 
-    const baseGap = cfg.freq === "frequent" ? 4400 : (cfg.freq === "rare" ? 13500 : 7800);
-    state.nextAutoAt = now + baseGap + Math.random() * baseGap * 0.55;
+    if (state.targetFood || state.droppedFoods.length) { state.nextAutoAt = now + 900; return; }
+    const mvMult = cfg.moveFreq === "high" ? 0.65 : (cfg.moveFreq === "low" ? 1.55 : 1.0);
+    const baseGap = (cfg.continuousMove ? 3200 : (cfg.freq === "frequent" ? 4400 : (cfg.freq === "rare" ? 13500 : 7800))) * mvMult;
+    state.nextAutoAt = now + baseGap + Math.random() * baseGap * 0.45;
 
     const r = Math.random();
     if (r < 0.22 && cfg.autoMorph && cfg.morphEnabled) {
@@ -13975,6 +14980,55 @@
       vfxCtx.restore();
     }
     if (now < state.dewTrailUntil && Math.random() < 0.45) spawnVfx(state.x, state.y + 18, "drop", 1, getColor().rim);
+    // Weather VFX
+    if (cfg.weather === "rain" && Math.random() < 0.65) spawnVfx(state.x, state.y, "rain", 2, "#9ef6ff");
+    if (cfg.weather === "firefly" && Math.random() < 0.14) spawnVfx(Math.random() * vw, Math.random() * vh, "lantern", 1, "#fde047");
+    if (cfg.weather === "petals" && Math.random() < 0.22) spawnVfx(Math.random() * vw, 12, "heart", 1, "#fbcfe8");
+    if (cfg.weather === "wind" && Math.random() < 0.25) particles.push({ x: -10, y: Math.random() * vh, vx: 6.5, vy: 0.4, life: 1, decay: 0.015, size: 3.5, type: "drop", color: "#e0f2fe" });
+
+    // Interactive world toys — slime notices, swims over, nudges/bounces!
+    if (!state.targetFood && !state.targetToy && state.worldToys.length && !state.dragging && !cfg.sleeping && Math.random() < 0.015) {
+      state.targetToy = state.worldToys[Math.floor(Math.random() * state.worldToys.length)];
+      state.tx = state.targetToy.x; state.ty = state.targetToy.y; setFsm(state.targetToy.toy.mood || "playful", 3000);
+    }
+    if (state.targetToy) {
+      const distT = Math.hypot(state.targetToy.x - state.x, state.targetToy.y - state.y);
+      if (distT < 38) {
+        const wt = state.targetToy; state.targetToy = null;
+        wt.el.classList.add("bounce"); setTimeout(() => wt.el.classList.remove("bounce"), 300);
+        state.squashVel += 0.3; spawnRing(wt.x, wt.y, "#c4b5fd"); SFX.play("poke");
+      }
+    }
+    // Dropped Food Detection & Natural Approach -> Sniff -> Eat
+    if (!state.targetFood && state.droppedFoods.length && !state.dragging) {
+      state.targetFood = state.droppedFoods.shift();
+      state.eatStage = 1;
+      state.tx = state.targetFood.x; state.ty = state.targetFood.y;
+      setFsm("curious", 4000);
+    }
+    if (state.targetFood) {
+      const tf = state.targetFood;
+      const dist = Math.hypot(tf.x - state.x, tf.y - state.y);
+      if (state.eatStage === 1 && dist < 34) {
+        state.eatStage = 2; state.eatStageAt = now + 520;
+        state.mouthOpenUntil = now + 700; state.squashVel += 0.24;
+      } else if (state.eatStage === 2 && now > state.eatStageAt) {
+        tf.el.classList.add("eating");
+        const eaten = tf; state.targetFood = null; state.eatStage = 0;
+        setTimeout(() => eaten.el.remove(), 260);
+        if (consumeFoodFn) consumeFoodFn(eaten.food, eaten.x, eaten.y);
+      }
+    }
+    // Dual-Card Water Current Arc VFX
+    if (now < state.dualArcUntil) {
+      vfxCtx.save();
+      vfxCtx.strokeStyle = "#7ee8fa"; vfxCtx.lineWidth = 3.2; vfxCtx.globalAlpha = 0.72;
+      vfxCtx.beginPath();
+      vfxCtx.moveTo(state.dualArcX1, state.dualArcY1);
+      vfxCtx.quadraticCurveTo(vw * 0.5, vh * 0.26 + Math.sin(now * 0.015) * 18, state.dualArcX2, state.dualArcY2);
+      vfxCtx.stroke();
+      vfxCtx.restore();
+    }
     if ((state.fsmState === "sleepy" || state.fsmState === "resting") && Math.random() < 0.03) {
       particles.push({ x: state.x + 18, y: state.y - 26, vx: 0.35, vy: -0.9, life: 1, decay: 0.014, size: 12, type: "zzz", color: "#bae6fd" });
     }
@@ -13994,7 +15048,8 @@
           state.squashVel += 0.36; spawnVfx(state.x, state.y + 16, "drop", 8); SFX.play("splash");
         }
       } else {
-        const ease = isDash ? 8.2 : (now < state.gameUntil ? 6.0 : (state.currentOn ? 4.2 : 2.9));
+        const spdMult = cfg.moveSpeed === "fast" ? 1.48 : (cfg.moveSpeed === "slow" ? 0.62 : 1.0);
+        const ease = (isDash ? 8.2 : (now < state.gameUntil ? 6.0 : (state.targetFood ? 3.8 : (state.currentOn ? 4.2 : 2.9)))) * spdMult;
         state.x += (state.tx - state.x) * Math.min(1, dt * ease);
         state.y += (state.ty - state.y) * Math.min(1, dt * ease);
       }
@@ -14007,7 +15062,7 @@
 
     if (now > state.bubbleUntil) bubbleEl.classList.remove("visible");
 
-    const laughing = now < state.laughUntil;
+    const laughing = now < state.laughUntil || now < state.mouthOpenUntil;
     const danceHop = now < state.danceUntil ? Math.abs(Math.sin(now * 0.016)) * 20 : 0;
     const laughHop = laughing ? Math.abs(Math.sin(now * 0.025)) * 13 : 0;
     const hop = now < state.eatBounceUntil ? Math.abs(Math.sin(now * 0.02)) * 18 : 0;
@@ -14072,6 +15127,29 @@
       if (rimMat) {
         rimMat.uniforms.uTime.value = t;
         rimMat.uniforms.uIntensity.value = (now < state.pearlGlowUntil ? 1.5 : 0.72 + (cfg.glowPct / 100) * 0.58) * (state.morph === "glow" ? 1.35 : 1);
+        // Aurora Tides controls uAurora independently!
+        rimMat.uniforms.uAurora.value = state.auroraActive ? 0.92 : 0.0;
+      }
+      // Auto Rainbow Color (OFF by default; smooth organic HSL cycling independent of Aurora Tides)
+      if (cfg.autoRainbow && bodyMat) {
+        const hue = (now * 0.000085) % 1;
+        bodyMat.color.setHSL(hue, 0.85, 0.62);
+        bodyMat.emissive.setHSL((hue + 0.08) % 1, 0.78, 0.34);
+        if (rimMat) rimMat.uniforms.uColor.value.setHSL((hue + 0.04) % 1, 0.92, 0.74);
+      } else if (now < state.foodTempColorUntil && state.foodTempColor && bodyMat) {
+        bodyMat.color.set(state.foodTempColor);
+      } else if (state.morph === "golden" && bodyMat) {
+        bodyMat.color.set("#ffd166"); bodyMat.emissive.set("#d97706"); if (rimMat) rimMat.uniforms.uColor.value.set("#fef08a");
+      } else if (state.morph === "galaxy" && bodyMat) {
+        bodyMat.color.set("#4c1d95"); bodyMat.emissive.set("#1d4ed8"); if (rimMat) rimMat.uniforms.uColor.value.set("#c4b5fd");
+      } else if (state.morph === "shadow" && bodyMat) {
+        bodyMat.color.set("#1e1b4b"); bodyMat.emissive.set("#0f172a"); if (rimMat) rimMat.uniforms.uColor.value.set("#94a3b8");
+      } else if (bodyMat && rimMat) {
+        const cc = getColor();
+        const isEv = eff === "evil";
+        bodyMat.color.set(isEv ? "#4c1d95" : cc.hex);
+        bodyMat.emissive.set(isEv ? "#be123c" : (eff === "bad" ? "#0369a1" : cc.deep));
+        rimMat.uniforms.uColor.value.set(isEv ? "#f43f5e" : cc.rim);
       }
 
       innerBubbles.forEach(bm => {
