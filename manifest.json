@@ -1,7 +1,7 @@
 {
-  "name": "Mammadto - Fortune Teller",
+  "name": "Mammadto - Ouija Spirit Board & Ghost Companion",
   "short_name": "Mammadto",
-  "description": "Silly, sarcastic, blunt Tarot Cards & Crystal Ball fortune teller with custom cards studio.",
+  "description": "An interactive 3D Ouija spirit board with a floating multilingual ghost companion.",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "portrait",
