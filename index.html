@@ -4090,6 +4090,27 @@
     #slimeDockBtn { min-width: 58px; padding: 0 9px !important; font-size: 10.5px; }
   }
 
+  /* Header exit button beside #muteBtn */
+  #appExitBtn {
+    display: grid !important;
+    place-items: center !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    border: 1px solid rgba(251, 113, 133, 0.65) !important;
+    background: rgba(244, 63, 94, 0.18) !important;
+    color: #fecdd3 !important;
+    flex-shrink: 0 !important;
+  }
+  #appExitBtn:hover {
+    border-color: rgba(251, 113, 133, 0.78);
+    background: rgba(244, 63, 94, 0.24);
+    color: #ffe4e6;
+  }
+  @media (max-width: 390px) {
+    .hdr-right { gap: 6px; }
+    #slimeDockBtn { margin-right: 0 !important; }
+  }
+
   /* Expressive dialogue bubble */
   #slimeBubble {
     position: fixed; z-index: 960; max-width: min(260px, 72vw);
@@ -5950,6 +5971,9 @@
       <button class="icon-btn" id="muteBtn" aria-label="Toggle Sound" title="Sound">
         <svg id="muteIconOn" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
         <svg id="muteIconOff" style="display:none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+      </button>
+      <button class="icon-btn" id="appExitBtn" type="button" aria-label="Exit App" title="Exit App">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
       </button>
     </div>
   </header>
@@ -13729,15 +13753,49 @@
       try { sfxTap(); } catch {}
     });
 
-    if (exitBtn) exitBtn.addEventListener("click", () => {
+    let exitFromApp = false;
+    const exitMsg = exitScr ? exitScr.querySelector("p") : null;
+    const headerExitBtn = document.getElementById("appExitBtn");
+
+    function triggerAppExit(reason) {
+      const mode = reason === true ? "header" : (reason || "warn");
+      exitFromApp = (mode === "header" || mode === "wisp");
+      try { silenceOnExit(); } catch {}
       if (ov) ov.classList.remove("is-open");
+      const qm = document.getElementById("slimeQuickMenu");
+      if (qm) qm.classList.remove("open");
+      if (exitMsg) {
+        if (mode === "wisp") {
+          exitMsg.textContent = "Wisp exited Mammadto after 18 taps. You may safely close this app or browser tab now.";
+        } else if (mode === "header") {
+          exitMsg.textContent = "You exited Mammadto. You may safely close this app or browser tab now.";
+        } else {
+          exitMsg.textContent = "You chose not to proceed. You may safely close this app or browser tab now.";
+        }
+      }
+      if (reopenBtn) {
+        reopenBtn.textContent = exitFromApp ? "Return to App" : "Re-open Notice";
+      }
       if (exitScr) exitScr.classList.add("is-open");
-      try { window.close(); } catch {}
-    });
+      try {
+        if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App && typeof window.Capacitor.Plugins.App.exitApp === "function") {
+          window.Capacitor.Plugins.App.exitApp();
+        } else if (navigator.app && typeof navigator.app.exitApp === "function") {
+          navigator.app.exitApp();
+        } else {
+          window.close();
+        }
+      } catch {}
+    }
+
+    window.triggerMammadtoExit = triggerAppExit;
+
+    if (exitBtn) exitBtn.addEventListener("click", () => triggerAppExit("warn"));
+    if (headerExitBtn) headerExitBtn.addEventListener("click", () => triggerAppExit("header"));
 
     if (reopenBtn) reopenBtn.addEventListener("click", () => {
       if (exitScr) exitScr.classList.remove("is-open");
-      if (ov) ov.classList.add("is-open");
+      if (!exitFromApp && ov) ov.classList.add("is-open");
     });
   })();
 
@@ -17324,6 +17382,21 @@
     const holdMs = performance.now() - state.dragStartAt;
     if (!state.dragMoved) {
       const now = performance.now();
+      state.exitTaps = (now - (state.lastExitTapAt || 0) < 1200) ? (state.exitTaps || 0) + 1 : 1;
+      state.lastExitTapAt = now;
+      if (state.exitTaps >= 18) {
+        state.exitTaps = 0;
+        state.rapidTaps = 0;
+        state.lastTapAt = now;
+        try {
+          if (typeof window.triggerMammadtoExit === "function") {
+            window.triggerMammadtoExit("wisp");
+          } else {
+            window.close();
+          }
+        } catch {}
+        return;
+      }
       state.rapidTaps = (now - state.lastTapAt < 650) ? state.rapidTaps + 1 : 1;
       if (state.rapidTaps >= 5) {
         state.rapidTaps = 0;
