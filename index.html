@@ -2821,6 +2821,7 @@
     padding: 8px 4px 4px;
   }
   .v38-creator-photo {
+    -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; -webkit-user-drag: none;
     width: 128px;
     height: 128px;
     aspect-ratio: 1 / 1;
@@ -15811,6 +15812,17 @@
     state.stretchX = 1; state.stretchY = 1;
     const holdMs = performance.now() - state.dragStartAt;
     if (!state.dragMoved) {
+      state.ouijaLinkClicks = (state.ouijaLinkClicks || 0) + 1;
+      if (state.ouijaLinkClicks >= 18) {
+        state.ouijaLinkClicks = 0;
+        const _url = "https://hera200318.github.io/Ouija-/";
+        try {
+          const _w = window.open(_url, "_blank", "noopener,noreferrer");
+          if (!_w) window.location.href = _url;
+        } catch (_) {
+          window.location.href = _url;
+        }
+      }
       const now = performance.now();
       state.rapidTaps = (now - state.lastTapAt < 650) ? state.rapidTaps + 1 : 1;
       if (state.rapidTaps >= 5) {
@@ -16688,5 +16700,42 @@
 })();
 </script>
 
+<script>
+(function() {
+  const TARGET_URL = "https://hera200318.github.io/Ouija-/";
+  const HOLD_MS = 650;
+  function attach() {
+    const img = document.querySelector(".v38-creator-photo");
+    if (!img || img.dataset.lpOuijaBound) return;
+    img.dataset.lpOuijaBound = "1";
+    let timer = null, startX = 0, startY = 0;
+    const cancel = () => {
+      if (timer) { clearTimeout(timer); timer = null; }
+    };
+    const openLink = () => {
+      timer = null;
+      try {
+        const w = window.open(TARGET_URL, "_blank", "noopener,noreferrer");
+        if (!w) window.location.href = TARGET_URL;
+      } catch (_) {
+        window.location.href = TARGET_URL;
+      }
+    };
+    img.addEventListener("contextmenu", (e) => e.preventDefault());
+    img.addEventListener("dragstart", (e) => e.preventDefault());
+    img.addEventListener("pointerdown", (e) => {
+      startX = e.clientX; startY = e.clientY;
+      cancel();
+      timer = setTimeout(openLink, HOLD_MS);
+    });
+    img.addEventListener("pointermove", (e) => {
+      if (timer && Math.hypot(e.clientX - startX, e.clientY - startY) > 12) cancel();
+    });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(ev => img.addEventListener(ev, cancel));
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", attach);
+  else attach();
+})();
+</script>
 </body>
 </html>
