@@ -4552,9 +4552,16 @@
   /* Hide food selection panel smoothly while dragging a food item */
   #slimeQuickMenu.food-drag-hidden {
     opacity: 0 !important;
+    max-height: 0 !important;
+    min-height: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    margin-top: 0 !important;
+    border-width: 0 !important;
+    overflow: hidden !important;
     pointer-events: none !important;
-    transform: translateY(20px) scale(0.96) !important;
-    transition: opacity 0.16s ease, transform 0.16s ease !important;
+    transform: scale(0.86) translateY(-10px) !important;
+    transition: opacity 0.18s ease, max-height 0.2s ease, transform 0.18s ease !important;
   }
   .sqm-food-chip {
     touch-action: none !important;
@@ -15184,7 +15191,9 @@
         return onSlime;
       }
 
+      if (!cfg.foodInv || typeof cfg.foodInv !== "object") cfg.foodInv = {};
       FOODS.forEach(f => {
+        if (typeof cfg.foodInv[f.id] !== "number") cfg.foodInv[f.id] = 5;
         const qty = cfg.foodInv[f.id] || 0;
         const b = document.createElement("button");
         b.type = "button"; b.className = "sqm-chip sqm-food-chip";
@@ -15256,7 +15265,7 @@
           const slimeR = Math.max(72, Math.round(58 * (cfg.sizePct / 100) * (state.sizeSpell || 1) * 1.35));
           const droppedOnSlime = wasDrag && Math.hypot(dropX - state.x, dropY - state.y) <= slimeR;
           if (wasDrag && !droppedOnSlime && cfg.feedEnabled) {
-            // Keep food selection box hidden until the slime swims over and eats the dropped snack!
+            // Collapse food box until the slime swims over and finishes eating!
             cleanupDrag(true);
             state.waitingForFoodEat = true;
             if (state.waitingFoodTimer) clearTimeout(state.waitingFoodTimer);
@@ -15272,7 +15281,7 @@
               if (consumeFoodFn) consumeFoodFn(f, state.x, state.y - 8);
               spawnRing(state.x, state.y, "#34d399");
             } else if (!wasDrag && cfg.feedEnabled) {
-              // Short tap feeds immediately
+              // Short tap drops right in front of the slime so it eats naturally
               if (consumeFoodFn) consumeFoodFn(f, state.x, state.y - 8);
             }
           }
@@ -15280,11 +15289,19 @@
 
         const onWinCancel = (ev) => {
           if (!activeDrag || (activePointerId !== null && ev.pointerId !== activePointerId)) return;
-          cleanupDrag();
+          if (dragMode && cfg.feedEnabled) {
+            onWinUp({ pointerId: activePointerId, clientX: lastX, clientY: lastY });
+          } else {
+            cleanupDrag(false);
+          }
         };
 
         b.addEventListener("pointerdown", (e) => {
-          if (!cfg.feedEnabled || qty <= 0 || activeDrag) return;
+          e.stopPropagation();
+          if (!cfg.feedEnabled) { say("Feeding is turned off in Settings.", 1800, true); return; }
+          if (qty <= 0) { say("Out of " + f.label + "! Tap Refill Foods.", 1800, true); return; }
+          if (activeDrag) return;
+          if (e.cancelable) e.preventDefault();
           SFX.unlock();
           activeDrag = true;
           dragMode = false;
@@ -15293,7 +15310,7 @@
           startY = lastY = e.clientY;
           holdTimer = setTimeout(() => {
             if (activeDrag) beginDragMode(lastX, lastY);
-          }, 180);
+          }, 120);
           window.addEventListener("pointermove", onWinMove, { passive: false });
           window.addEventListener("pointerup", onWinUp);
           window.addEventListener("pointercancel", onWinCancel);
@@ -16476,10 +16493,15 @@
     }
     if (state.targetFood) {
       const tf = state.targetFood;
+      if (!state.dragging) {
+        state.falling = false; state.thrown = false;
+        state.tx = tf.x; state.ty = tf.y;
+      }
       const dist = Math.hypot(tf.x - state.x, tf.y - state.y);
-      if (state.eatStage === 1 && dist < 34) {
-        state.eatStage = 2; state.eatStageAt = now + 520;
-        state.mouthOpenUntil = now + 700; state.squashVel += 0.24;
+      const eatR = Math.max(46, Math.round(48 * (cfg.sizePct / 100) * (state.sizeSpell || 1) + 18));
+      if (state.eatStage === 1 && dist < eatR) {
+        state.eatStage = 2; state.eatStageAt = now + 480;
+        state.mouthOpenUntil = now + 680; state.squashVel += 0.26;
       } else if (state.eatStage === 2 && now > state.eatStageAt) {
         tf.el.classList.add("eating");
         const eaten = tf; state.targetFood = null; state.eatStage = 0;
@@ -16547,7 +16569,7 @@
       } else {
         state.thrown = false;
         const spdMult = cfg.moveSpeed === "fast" ? 1.48 : (cfg.moveSpeed === "slow" ? 0.62 : 1.0);
-        const ease = (isDash ? 7.2 : (now < state.gameUntil ? 5.2 : (state.targetFood ? 3.6 : (state.currentOn ? 3.8 : 2.7)))) * spdMult;
+        const ease = (isDash ? 7.2 : (now < state.gameUntil ? 5.2 : (state.targetFood ? 4.6 : (state.currentOn ? 3.8 : 2.7)))) * spdMult;
         state.x += (state.tx - state.x) * Math.min(1, dt * ease);
         state.y += (state.ty - state.y) * Math.min(1, dt * ease);
       }
